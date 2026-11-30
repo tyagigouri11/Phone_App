@@ -1,0 +1,249 @@
+════════════════════════════════════════════════════════════════════════════════
+              MYSQL WORKBENCH - EXACT VALUES TO ENTER IN FORM
+════════════════════════════════════════════════════════════════════════════════
+
+This file shows EXACTLY what to type/select in each field of the MySQL Workbench
+Database Connection Configuration dialog.
+
+════════════════════════════════════════════════════════════════════════════════
+📋 SECTION 1: CAPTION (Top Left)
+════════════════════════════════════════════════════════════════════════════════
+
+Field Name:  Caption
+Input Type:  Text Box
+Value:       Phone_App
+Note:        This is the display name for the connection
+
+
+════════════════════════════════════════════════════════════════════════════════
+📋 SECTION 2: DESCRIPTION (Top Center)
+════════════════════════════════════════════════════════════════════════════════
+
+Field Name:  Description
+Input Type:  Text Box
+Value:       Phone app by AWS Neptune
+Note:        Detailed description of the connection
+
+
+════════════════════════════════════════════════════════════════════════════════
+📋 SECTION 3: TAGS (Top Right)
+════════════════════════════════════════════════════════════════════════════════
+
+Field Name:  Tags
+Input Type:  Text Box
+Value:       (Leave Empty)
+Note:        Optional - for organizing connections
+
+
+════════════════════════════════════════════════════════════════════════════════
+📋 SECTION 4: CONNECTION METHOD
+════════════════════════════════════════════════════════════════════════════════
+
+Field Name:  Connection Method
+Input Type:  Dropdown
+Value:       mysql
+Note:        Select 'mysql' from the dropdown list
+
+
+════════════════════════════════════════════════════════════════════════════════
+📋 SECTION 5: CONNECTION DETAILS - USER NAME
+════════════════════════════════════════════════════════════════════════════════
+
+Field Name:  User Name
+Input Type:  Text Box
+Value:       root
+Note:        MySQL database user (case-sensitive)
+
+
+════════════════════════════════════════════════════════════════════════════════
+📋 SECTION 6: CONNECTION DETAILS - HOST NAME
+════════════════════════════════════════════════════════════════════════════════
+
+Field Name:  Host Name or IP Address
+Input Type:  Text Box
+Value:       localhost
+Note:        Your local MySQL server
+Alternative: 127.0.0.1 (but use 'localhost')
+
+
+════════════════════════════════════════════════════════════════════════════════
+📋 SECTION 7: CONNECTION DETAILS - PORT
+════════════════════════════════════════════════════════════════════════════════
+
+Field Name:  Port
+Input Type:  Text Box
+Value:       3306
+Note:        Standard MySQL port (default)
+
+
+════════════════════════════════════════════════════════════════════════════════
+📋 SECTION 8: CONNECTION DETAILS - DEFAULT SCHEMA
+════════════════════════════════════════════════════════════════════════════════
+
+Field Name:  Default Schema
+Input Type:  Text Box
+Value:       phone_directory
+Note:        Your database name
+
+
+════════════════════════════════════════════════════════════════════════════════
+📋 SECTION 9: AUTHENTICATION - FACTOR 1
+════════════════════════════════════════════════════════════════════════════════
+
+Field Name:  Factor 1
+Input Type:  Dropdown
+Value:       password
+Note:        Should be pre-selected - use password authentication
+
+
+════════════════════════════════════════════════════════════════════════════════
+📋 SECTION 10: AUTHENTICATION - PASSWORD INPUT
+════════════════════════════════════════════════════════════════════════════════
+
+Field Name:  Password (below Factor 1)
+Input Type:  Text Box (or will prompt)
+Value:       root
+Note:        Your MySQL root password
+Options:
+  • Leave empty → Prompted each time you connect
+  • Type 'root' and click "Store Password" → Saved securely
+
+
+════════════════════════════════════════════════════════════════════════════════
+📋 SECTION 11: AUTHENTICATION - FACTOR 2
+════════════════════════════════════════════════════════════════════════════════
+
+Field Name:  Factor 2
+Input Type:  Dropdown
+Value:       None
+Note:        No multi-factor authentication needed
+
+
+════════════════════════════════════════════════════════════════════════════════
+📋 SECTION 12: AUTHENTICATION - FACTOR 3
+════════════════════════════════════════════════════════════════════════════════
+
+Field Name:  Factor 3
+Input Type:  Dropdown
+Value:       None
+Note:        No multi-factor authentication needed
+
+
+════════════════════════════════════════════════════════════════════════════════
+📋 SECTION 13: TLS (Optional)
+════════════════════════════════════════════════════════════════════════════════
+
+Field Name:  TLS (Tab)
+Input Type:  Various checkboxes/options
+Value:       (Leave all defaults)
+Note:        Not needed for local connection
+           → SSL is not required
+
+
+════════════════════════════════════════════════════════════════════════════════
+📋 SECTION 14: OPTIONS (Optional)
+════════════════════════════════════════════════════════════════════════════════
+
+Field Name:  Options (Tab/Section)
+Input Type:  Various options
+Value:       (Leave empty - no special options needed)
+Note:        Not required for this connection
+
+
+════════════════════════════════════════════════════════════════════════════════
+🎯 QUICK COPY-PASTE SUMMARY
+════════════════════════════════════════════════════════════════════════════════
+
+Caption:                   Phone_App
+Description:               Phone app by AWS Neptune
+Connection Method:         mysql
+User Name:                 root
+Host Name or IP Address:   localhost
+Port:                      3306
+Default Schema:            phone_directory
+Factor 1:                  password
+Password:                  root
+Factor 2:                  None
+Factor 3:                  None
+
+
+════════════════════════════════════════════════════════════════════════════════
+✅ STEP BY STEP (What to do after filling)
+════════════════════════════════════════════════════════════════════════════════
+
+1. FILL ALL FIELDS with values above
+
+2. CLICK "Test Connection" button
+   └─ You may be prompted for password
+   └─ Enter: root
+   └─ Should see: "Successfully made the MySQL connection"
+
+3. OPTIONALLY STORE PASSWORD
+   └─ Enter password: root
+   └─ Click "Store Password" button
+   └─ This saves it securely in vault
+
+4. CLICK "OK" button
+   └─ Connection is now saved
+   └─ Appears in MySQL Workbench connections list
+
+5. TO CONNECT
+   └─ Double-click the connection in Workbench
+   └─ It opens the database with all tables
+
+6. RUN TEST QUERIES
+   └─ SELECT DATABASE();
+   └─ SHOW TABLES;
+   └─ SELECT * FROM EMPLOYEE LIMIT 5;
+
+
+════════════════════════════════════════════════════════════════════════════════
+❌ COMMON MISTAKES TO AVOID
+════════════════════════════════════════════════════════════════════════════════
+
+DON'T:
+  ✗ Use different hostname (use 'localhost' exactly)
+  ✗ Use different port (use 3306)
+  ✗ Use different username (use 'root' - case sensitive)
+  ✗ Use wrong database name (use 'phone_directory' exactly)
+  ✗ Forget to set Default Schema (must be 'phone_directory')
+  ✗ Leave User Name empty
+
+DO:
+  ✓ Use exactly: localhost, 3306, root, phone_directory
+  ✓ Set Default Schema to: phone_directory
+  ✓ Set User Name to: root
+  ✓ Use 'mysql' as Connection Method
+  ✓ Store password if you want convenience
+
+
+════════════════════════════════════════════════════════════════════════════════
+📞 IF CONNECTION FAILS
+════════════════════════════════════════════════════════════════════════════════
+
+Error: "Can't connect to MySQL server"
+  → MySQL service may not be running
+  → Run: net start MySQL80
+  → Or restart MySQL from Windows Services
+
+Error: "Access denied for user 'root'"
+  → Password is incorrect
+  → Run setup script: c:\Gouri\PhoneAppNeptune\setup_mysql.bat
+  → This creates user 'root' with password 'root'
+
+Error: "Unknown database 'phone_directory'"
+  → Database not created
+  → Run: c:\Gouri\PhoneAppNeptune\setup_mysql.bat
+  → This creates database and loads schema
+
+Error: "Connection refused"
+  → Check MySQL service status: netstat -ano | findstr :3306
+  → Start MySQL: net start MySQL80
+
+
+════════════════════════════════════════════════════════════════════════════════
+✅ THAT'S ALL! Your connection will work perfectly.
+════════════════════════════════════════════════════════════════════════════════
+
+Generated: 2026-11-30
+Version: 1.0.0

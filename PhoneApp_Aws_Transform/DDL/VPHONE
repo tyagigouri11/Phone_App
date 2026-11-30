@@ -1,0 +1,55 @@
+ CREATE TABLE VPHONE                                                
+    (PROGNAME          CHAR(10)     FOR SBCS DATA NOT NULL,         
+	 VPHONE            CHAR(1)      FOR SBCS DATA NOT NULL,         
+     CONSTRAINT PROGNAME                                              
+     PRIMARY KEY (PROGNAME));       
+
+	CREATE TABLE DEPT                       
+       (DEPTNO   CHAR(3)        NOT NULL,
+        DEPTNAME VARCHAR(36)    NOT NULL,
+        MGRNO    CHAR(6)                ,
+        ADMRDEPT CHAR(3)        NOT NULL,
+        LOCATION CHAR(16)               ,
+        PRIMARY KEY(DEPTNO));
+  
+	CREATE UNIQUE INDEX XDEPT1              
+                  ON DEPT                
+                      (DEPTNO   ASC)             
+                  USING STOGROUP DSN8G130        
+                  ERASE NO                       
+                  BUFFERPOOL BP0                 
+                  CLOSE NO; 
+				  
+	CREATE INDEX XDEPT2                     
+                  ON DEPT                
+                      (MGRNO   ASC)              
+                  USING STOGROUP DSN8G130        
+                  ERASE NO                       
+                  BUFFERPOOL BP0                 
+                  CLOSE NO; 
+
+	 CREATE INDEX XDEPT3                     
+                  ON DEPT                
+                      (ADMRDEPT ASC)             
+                  USING STOGROUP DSN8G130        
+                  ERASE NO                       
+                  BUFFERPOOL BP0                 
+                  CLOSE NO;  	
+
+	CREATE VIEW VPHONE                  
+              (LASTNAME,                    
+               FIRSTNAME,                   
+               MIDDLEINITIAL,               
+               PHONENUMBER,                 
+               EMPLOYEENUMBER,              
+               DEPTNUMBER,                  
+               DEPTNAME)                    
+   AS SELECT ALL      LASTNAME,             
+                      FIRSTNME,             
+                      MIDINIT ,             
+                      VALUE(PHONENO,'    '),
+                      EMPNO,                
+                      DEPTNO,               
+                      DEPTNAME              
+   FROM EMP, DEPT           
+   WHERE WORKDEPT = DEPTNO; 			  

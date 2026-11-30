@@ -1,0 +1,434 @@
+**********************************************************************
+*                                                                    *
+*   MODULE NAME = DSN8CPL                                            *
+*                                                                    *
+*   DESCRIPTIVE NAME = CICS PL/I  BMS MAP FOR PHONE PROGRAM, MENU 2  *
+*                                                                    *
+*     COPYRIGHT = 5740-XYR (C) COPYRIGHT IBM CORP 1982, 1985         *
+*     REFER TO COPYRIGHT INSTRUCTIONS FORM NUMBER G120-2083          *
+*                                                                    *
+*     STATUS = RELEASE 2, LEVEL 0                                    *
+*                                                                    *
+*   FUNCTION =                                                       *
+*      PROVIDES THE CICS PL/I  BMS MAP FOR THE DETAIL SCREENS OF     *
+*      THE SAMPLE PHONE APPLICATION.                                 *
+*                                                                    *
+*   NOTES =                                                          *
+*      DEPENDENCIES = NONE                                           *
+*                                                                    *
+*      RESTRICTIONS = NONE                                           *
+*                                                                    *
+*      REGISTER CONVENTIONS = NONE, NO EXECUTABLE CODE               *
+*                                                                    *
+*   MODULE TYPE = PROCEDURE                                          *
+*                                                                    *
+*      PROCESSOR =  ASSEMBLER XF OR H                                *
+*                                                                    *
+*      MODULE SIZE = SEE ASSEMBLER LISTING                           *
+*                                                                    *
+*      ATTRIBUTES = REUSABLE                                         *
+*                                                                    *
+*   ENTRY POINT = DSN8CPL                                            *
+*                                                                    *
+*      PURPOSE = SEE FUNCTION                                        *
+*                                                                    *
+*      LINKAGE = NONE                                                *
+*                                                                    *
+*      INPUT = NONE                                                  *
+*                                                                    *
+*      OUTPUT = NONE                                                 *
+*                                                                    *
+*                                                                    *
+*   EXIT-NORMAL = NONE                                               *
+*                                                                    *
+*   EXIT-ERROR = NONE                                                *
+*                                                                    *
+*      RETURN CODE = NONE                                            *
+*         REASON CODE = NONE                                         *
+*                                                                    *
+*      ABEND CODES = NONE                                            *
+*                                                                    *
+*      ERROR-MESSAGES = NONE                                         *
+*                                                                    *
+*   EXTERNAL REFERENCES =                                            *
+*      ROUTINES/SERVICES = NONE                                      *
+*                                                                    *
+*      DATA-AREAS = NONE                                             *
+*                                                                    *
+*      CONTROL-BLOCKS = NONE                                         *
+*                                                                    *
+*      MACROS         =                                              *
+*         DFHMDF              - CICS BMS MAP FIELD DESCRIPTION       *
+*         DFHMDI              - CICS BMS MAP SCREEN DESCRIPTION      *
+*         DFHMSD              - CICS BMS MAP DESCRIPTION             *
+*                                                                    *
+*   TABLES = NONE                                                    *
+*                                                                    *
+*   CHANGE-ACTIVITY =                                                *
+*      NONE                                                          *
+*                                                                    *
+*   PSEUDOCODE      =                                                *
+*                                                                    *
+*      THIS MODULE CONTAINS NO EXECUTABLE CODE.                      *
+*                                                                    *
+**********************************************************************
+         EJECT
+DSN8CPL DFHMSD TYPE=MAP,                                               X
+               MODE=INOUT,                                             X
+               LANG=PLI,                                               X
+               TERM=3270-2,                                            X
+               CTRL=(FREEKB,FRSET),                                    X
+               STORAGE=AUTO,                                           X
+               TIOAPFX=YES
+DSN8CL1 DFHMDI SIZE=(6,80),                                            X
+               HEADER=YES,                                             X
+               LINE=1,                                                 X
+               COLUMN=1
+        DFHMDF POS=(2,1),                                              X
+               ATTRB=PROT,                                             X
+               INITIAL='---------------------------- TELEPHONE DIRECTORX
+               Y ----------------------------',                        X
+               LENGTH=79
+        DFHMDF POS=(4,2),                                              X
+               ATTRB=PROT,                                             X
+               INITIAL='FIRST NAME MID LAST NAME',                     X
+               LENGTH=24
+        DFHMDF POS=(4,31),                                             X
+               ATTRB=PROT,                                             X
+               INITIAL='PHONE EMPL WORK WORK',                         X
+               LENGTH=21
+        DFHMDF POS=(5,13),                                             X
+               ATTRB=PROT,                                             X
+               INITIAL='INIT',                                         X
+               LENGTH=4
+        DFHMDF POS=(5,33),                                             X
+               ATTRB=PROT,                                             X
+               INITIAL='NO    NO  DEPT DEPT NAME',                     X
+               LENGTH=24
+DSN8CL2 DFHMDI SIZE=(15,80),                                           X
+               LINE=NEXT,                                              X
+               COLUMN=1
+FNAME1  DFHMDF POS=(1,1),                                              X
+               ATTRB=PROT,                                             X
+               LENGTH=12
+MINIT1  DFHMDF POS=(1,14),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=1
+LNAME1  DFHMDF POS=(1,16),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=15
+PNO1    DFHMDF POS=(1,32),                                             X
+               ATTRB=(UNPROT,BRT,IC),                                  X
+               LENGTH=4
+ENO1    DFHMDF POS=(1,37),                                             X
+               ATTRB=(PROT,FSET),                                      X
+               LENGTH=6
+WDEPT1  DFHMDF POS=(1,44),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=3
+WNAME1  DFHMDF POS=(1,48),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=31
+FNAME2  DFHMDF POS=(2,1),                                              X
+               ATTRB=PROT,                                             X
+               LENGTH=12
+MINIT2  DFHMDF POS=(2,14),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=1
+LNAME2  DFHMDF POS=(2,16),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=15
+PNO2    DFHMDF POS=(2,32),                                             X
+               ATTRB=(UNPROT,BRT),                                     X
+               LENGTH=4
+ENO2    DFHMDF POS=(2,37),                                             X
+               ATTRB=(PROT,FSET),                                      X
+               LENGTH=6
+WDEPT2  DFHMDF POS=(2,44),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=3
+WNAME2  DFHMDF POS=(2,48),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=31
+FNAME3  DFHMDF POS=(3,1),                                              X
+               ATTRB=PROT,                                             X
+               LENGTH=12
+MINIT3  DFHMDF POS=(3,14),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=1
+LNAME3  DFHMDF POS=(3,16),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=15
+PNO3    DFHMDF POS=(3,32),                                             X
+               ATTRB=(UNPROT,BRT),                                     X
+               LENGTH=4
+ENO3    DFHMDF POS=(3,37),                                             X
+               ATTRB=(PROT,FSET),                                      X
+               LENGTH=6
+WDEPT3  DFHMDF POS=(3,44),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=3
+WNAME3  DFHMDF POS=(3,48),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=31
+FNAME4  DFHMDF POS=(4,1),                                              X
+               ATTRB=PROT,                                             X
+               LENGTH=12
+MINIT4  DFHMDF POS=(4,14),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=1
+LNAME4  DFHMDF POS=(4,16),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=15
+PNO4    DFHMDF POS=(4,32),                                             X
+               ATTRB=(UNPROT,BRT),                                     X
+               LENGTH=4
+ENO4    DFHMDF POS=(4,37),                                             X
+               ATTRB=(PROT,FSET),                                      X
+               LENGTH=6
+WDEPT4  DFHMDF POS=(4,44),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=3
+WNAME4  DFHMDF POS=(4,48),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=31
+FNAME5  DFHMDF POS=(5,1),                                              X
+               ATTRB=PROT,                                             X
+               LENGTH=12
+MINIT5  DFHMDF POS=(5,14),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=1
+LNAME5  DFHMDF POS=(5,16),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=15
+PNO5    DFHMDF POS=(5,32),                                             X
+               ATTRB=(UNPROT,BRT),                                     X
+               LENGTH=4
+ENO5    DFHMDF POS=(5,37),                                             X
+               ATTRB=(PROT,FSET),                                      X
+               LENGTH=6
+WDEPT5  DFHMDF POS=(5,44),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=3
+WNAME5  DFHMDF POS=(5,48),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=31
+FNAME6  DFHMDF POS=(6,1),                                              X
+               ATTRB=PROT,                                             X
+               LENGTH=12
+MINIT6  DFHMDF POS=(6,14),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=1
+LNAME6  DFHMDF POS=(6,16),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=15
+PNO6    DFHMDF POS=(6,32),                                             X
+               ATTRB=(UNPROT,BRT),                                     X
+               LENGTH=4
+ENO6    DFHMDF POS=(6,37),                                             X
+               ATTRB=(PROT,FSET),                                      X
+               LENGTH=6
+WDEPT6  DFHMDF POS=(6,44),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=3
+WNAME6  DFHMDF POS=(6,48),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=31
+FNAME7  DFHMDF POS=(7,1),                                              X
+               ATTRB=PROT,                                             X
+               LENGTH=12
+MINIT7  DFHMDF POS=(7,14),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=1
+LNAME7  DFHMDF POS=(7,16),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=15
+PNO7    DFHMDF POS=(7,32),                                             X
+               ATTRB=(UNPROT,BRT),                                     X
+               LENGTH=4
+ENO7    DFHMDF POS=(7,37),                                             X
+               ATTRB=(PROT,FSET),                                      X
+               LENGTH=6
+WDEPT7  DFHMDF POS=(7,44),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=3
+WNAME7  DFHMDF POS=(7,48),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=31
+FNAME8  DFHMDF POS=(8,1),                                              X
+               ATTRB=PROT,                                             X
+               LENGTH=12
+MINIT8  DFHMDF POS=(8,14),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=1
+LNAME8  DFHMDF POS=(8,16),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=15
+PNO8    DFHMDF POS=(8,32),                                             X
+               ATTRB=(UNPROT,BRT),                                     X
+               LENGTH=4
+ENO8    DFHMDF POS=(8,37),                                             X
+               ATTRB=(PROT,FSET),                                      X
+               LENGTH=6
+WDEPT8  DFHMDF POS=(8,44),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=3
+WNAME8  DFHMDF POS=(8,48),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=31
+FNAME9  DFHMDF POS=(9,1),                                              X
+               ATTRB=PROT,                                             X
+               LENGTH=12
+MINIT9  DFHMDF POS=(9,14),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=1
+LNAME9  DFHMDF POS=(9,16),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=15
+PNO9    DFHMDF POS=(9,32),                                             X
+               ATTRB=(UNPROT,BRT),                                     X
+               LENGTH=4
+ENO9    DFHMDF POS=(9,37),                                             X
+               ATTRB=(PROT,FSET),                                      X
+               LENGTH=6
+WDEPT9  DFHMDF POS=(9,44),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=3
+WNAME9  DFHMDF POS=(9,48),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=31
+FNAME10 DFHMDF POS=(10,1),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=12
+MINIT10 DFHMDF POS=(10,14),                                            X
+               ATTRB=PROT,                                             X
+               LENGTH=1
+LNAME10 DFHMDF POS=(10,16),                                            X
+               ATTRB=PROT,                                             X
+               LENGTH=15
+PNO10   DFHMDF POS=(10,32),                                            X
+               ATTRB=(UNPROT,BRT),                                     X
+               LENGTH=4
+ENO10   DFHMDF POS=(10,37),                                            X
+               ATTRB=(PROT,FSET),                                      X
+               LENGTH=6
+WDEPT10 DFHMDF POS=(10,44),                                            X
+               ATTRB=PROT,                                             X
+               LENGTH=3
+WNAME10 DFHMDF POS=(10,48),                                            X
+               ATTRB=PROT,                                             X
+               LENGTH=31
+FNAME11 DFHMDF POS=(11,1),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=12
+MINIT11 DFHMDF POS=(11,14),                                            X
+               ATTRB=PROT,                                             X
+               LENGTH=1
+LNAME11 DFHMDF POS=(11,16),                                            X
+               ATTRB=PROT,                                             X
+               LENGTH=15
+PNO11   DFHMDF POS=(11,32),                                            X
+               ATTRB=(UNPROT,BRT),                                     X
+               LENGTH=4
+ENO11   DFHMDF POS=(11,37),                                            X
+               ATTRB=(PROT,FSET),                                      X
+               LENGTH=6
+WDEPT11 DFHMDF POS=(11,44),                                            X
+               ATTRB=PROT,                                             X
+               LENGTH=3
+WNAME11 DFHMDF POS=(11,48),                                            X
+               ATTRB=PROT,                                             X
+               LENGTH=31
+FNAME12 DFHMDF POS=(12,1),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=12
+MINIT12 DFHMDF POS=(12,14),                                            X
+               ATTRB=PROT,                                             X
+               LENGTH=1
+LNAME12 DFHMDF POS=(12,16),                                            X
+               ATTRB=PROT,                                             X
+               LENGTH=15
+PNO12   DFHMDF POS=(12,32),                                            X
+               ATTRB=(UNPROT,BRT),                                     X
+               LENGTH=4
+ENO12   DFHMDF POS=(12,37),                                            X
+               ATTRB=(PROT,FSET),                                      X
+               LENGTH=6
+WDEPT12 DFHMDF POS=(12,44),                                            X
+               ATTRB=PROT,                                             X
+               LENGTH=3
+WNAME12 DFHMDF POS=(12,48),                                            X
+               ATTRB=PROT,                                             X
+               LENGTH=31
+FNAME13 DFHMDF POS=(13,1),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=12
+MINIT13 DFHMDF POS=(13,14),                                            X
+               ATTRB=PROT,                                             X
+               LENGTH=1
+LNAME13 DFHMDF POS=(13,16),                                            X
+               ATTRB=PROT,                                             X
+               LENGTH=15
+PNO13   DFHMDF POS=(13,32),                                            X
+               ATTRB=(UNPROT,BRT),                                     X
+               LENGTH=4
+ENO13   DFHMDF POS=(13,37),                                            X
+               ATTRB=(PROT,FSET),                                      X
+               LENGTH=6
+WDEPT13 DFHMDF POS=(13,44),                                            X
+               ATTRB=PROT,                                             X
+               LENGTH=3
+WNAME13 DFHMDF POS=(13,48),                                            X
+               ATTRB=PROT,                                             X
+               LENGTH=31
+FNAME14 DFHMDF POS=(14,1),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=12
+MINIT14 DFHMDF POS=(14,14),                                            X
+               ATTRB=PROT,                                             X
+               LENGTH=1
+LNAME14 DFHMDF POS=(14,16),                                            X
+               ATTRB=PROT,                                             X
+               LENGTH=15
+PNO14   DFHMDF POS=(14,32),                                            X
+               ATTRB=(UNPROT,BRT),                                     X
+               LENGTH=4
+ENO14   DFHMDF POS=(14,37),                                            X
+               ATTRB=(PROT,FSET),                                      X
+               LENGTH=6
+WDEPT14 DFHMDF POS=(14,44),                                            X
+               ATTRB=PROT,                                             X
+               LENGTH=3
+WNAME14 DFHMDF POS=(14,48),                                            X
+               ATTRB=PROT,                                             X
+               LENGTH=31
+FNAME15 DFHMDF POS=(15,1),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=12
+MINIT15 DFHMDF POS=(15,14),                                            X
+               ATTRB=PROT,                                             X
+               LENGTH=1
+LNAME15 DFHMDF POS=(15,16),                                            X
+               ATTRB=PROT,                                             X
+               LENGTH=15
+PNO15   DFHMDF POS=(15,32),                                            X
+               ATTRB=(UNPROT,BRT),                                     X
+               LENGTH=4
+ENO15   DFHMDF POS=(15,37),                                            X
+               ATTRB=(PROT,FSET),                                      X
+               LENGTH=6
+WDEPT15 DFHMDF POS=(15,44),                                            X
+               ATTRB=PROT,                                             X
+               LENGTH=3
+WNAME15 DFHMDF POS=(15,48),                                            X
+               ATTRB=PROT,                                             X
+               LENGTH=31
+DSN8CL3 DFHMDI SIZE=(3,80),                                            X
+               TRAILER=YES,                                            X
+               LINE=22,                                                X
+               COLUMN=1
+EMSG    DFHMDF POS=(2,1),                                              X
+               ATTRB=(PROT,BRT),                                       X
+               LENGTH=79
+        DFHMSD TYPE=FINAL
+         END

@@ -1,0 +1,339 @@
+════════════════════════════════════════════════════════════════════════════════
+            COMPLETE ERROR FIX GUIDE
+            "Unknown database phone_directory" Error Solution
+════════════════════════════════════════════════════════════════════════════════
+
+PROBLEM:
+--------
+After filling details in MySQL Workbench, you get:
+  Error: "Unknown database 'phone_directory'"
+
+AND/OR
+
+Backend is not starting (connection errors)
+
+CAUSE:
+------
+Database was not properly created before trying to connect
+
+SOLUTION:
+---------
+Follow the steps below in order.
+
+════════════════════════════════════════════════════════════════════════════════
+QUICK FIX (RECOMMENDED - 5 MINUTES)
+════════════════════════════════════════════════════════════════════════════════
+
+STEP 1: Run the Quick Fix Script
+  
+  1. Open Command Prompt:
+     - Press: Windows Key + R
+     - Type: cmd
+     - Press: Enter
+
+  2. Navigate to project:
+     cd c:\Gouri\PhoneAppNeptune
+
+  3. Run the quick fix script:
+     QUICK_FIX.bat
+
+  4. Wait for it to complete (should see: [SUCCESS] message)
+
+STEP 2: Restart Services
+
+  1. Close MySQL Workbench (if open)
+  2. Wait 10 seconds
+  3. Reopen MySQL Workbench
+  4. Create new connection (see below)
+
+STEP 3: Create Connection in Workbench
+
+  1. Click '+' button next to "MySQL Connections"
+  
+  2. Fill in details:
+     Connection Name:      Phone_App
+     Connection Method:    mysql
+     Hostname:             localhost
+     Port:                 3306
+     Username:             root
+     Password:             root
+     Default Database:     phone_directory
+
+  3. Click "Test Connection"
+     Should show: "Successfully made the MySQL connection"
+
+  4. Click "OK"
+
+STEP 4: Start Backend
+
+  1. Open Command Prompt
+  
+  2. Navigate:
+     cd c:\Gouri\PhoneAppNeptune\backend\target
+  
+  3. Run:
+     java -jar employee-phone-directory-1.0.0.jar
+  
+  4. Wait for: "Tomcat started on port 8080"
+
+STEP 5: Start Frontend (New Terminal)
+
+  1. Open new Command Prompt
+  
+  2. Navigate:
+     cd c:\Gouri\PhoneAppNeptune\frontend
+  
+  3. Run:
+     npm start
+  
+  4. Wait for browser to open at http://localhost:3000
+
+STEP 6: Verify Everything Works
+
+  ✓ MySQL Workbench connects without error
+  ✓ Shows "phone_directory" database
+  ✓ Backend running (port 8080)
+  ✓ Frontend running (port 3000)
+  ✓ Application opens at http://localhost:3000
+
+════════════════════════════════════════════════════════════════════════════════
+MANUAL FIX (If Quick Fix Doesn't Work)
+════════════════════════════════════════════════════════════════════════════════
+
+STEP 1: Verify MySQL Service Running
+
+  netstat -ano | findstr :3306
+
+  If nothing shows, start MySQL:
+    net start MySQL80
+
+STEP 2: Connect to MySQL
+
+  mysql -h localhost -u root -proot
+
+STEP 3: Create Database
+
+  CREATE DATABASE IF NOT EXISTS phone_directory;
+  CREATE USER IF NOT EXISTS 'root'@'localhost' IDENTIFIED BY 'root';
+  GRANT ALL PRIVILEGES ON phone_directory.* TO 'root'@'localhost';
+  FLUSH PRIVILEGES;
+  exit
+
+STEP 4: Load Schema
+
+  cd c:\Gouri\PhoneAppNeptune
+  
+  mysql -h localhost -u root -proot phone_directory < database_setup.sql
+
+STEP 5: Verify Schema Created
+
+  mysql -h localhost -u root -proot phone_directory -e "SHOW TABLES;"
+  
+  Should show 10+ tables:
+    - EMPLOYEE
+    - DEPARTMENT
+    - MESSAGE_CATALOG
+    - etc.
+
+STEP 6: Then continue with STEP 2-6 from Quick Fix above
+
+════════════════════════════════════════════════════════════════════════════════
+TROUBLESHOOTING SPECIFIC ERRORS
+════════════════════════════════════════════════════════════════════════════════
+
+ERROR: "Access denied for user 'root'@'localhost'"
+
+  CAUSE: MySQL user 'root' with password 'root' not created
+  
+  FIX:
+    1. Run QUICK_FIX.bat
+    OR
+    2. mysql -h localhost -u root -proot -e "GRANT ALL ON *.* TO 'root'@'localhost';"
+
+---
+
+ERROR: "Can't connect to MySQL server on 'localhost:3306'"
+
+  CAUSE: MySQL service not running
+  
+  FIX:
+    1. Check if running: netstat -ano | findstr :3306
+    2. If not, start: net start MySQL80
+    3. Wait 5 seconds and try again
+
+---
+
+ERROR: "Unknown database 'phone_directory'" in Workbench
+
+  CAUSE: Database not created
+  
+  FIX:
+    1. Run: mysql -h localhost -u root -proot -e "CREATE DATABASE phone_directory;"
+    2. Close and reopen Workbench
+    3. Refresh connection
+
+---
+
+ERROR: Backend "Exception during pool initialization"
+
+  CAUSE: Database doesn't exist or credentials wrong
+  
+  FIX:
+    1. Create database: mysql -h localhost -u root -proot -e "CREATE DATABASE phone_directory;"
+    2. Load schema: mysql -h localhost -u root -proot phone_directory < database_setup.sql
+    3. Restart backend
+
+---
+
+ERROR: Frontend "Failed to connect to API"
+
+  CAUSE: Backend not running
+  
+  FIX:
+    1. Start backend: java -jar backend/target/employee-phone-directory-1.0.0.jar
+    2. Wait for "Tomcat started on port 8080"
+    3. Reload frontend
+
+════════════════════════════════════════════════════════════════════════════════
+COMPLETE RESET (If Everything Is Broken)
+════════════════════════════════════════════════════════════════════════════════
+
+STEP 1: Stop All Services
+
+  - Close MySQL Workbench
+  - Stop backend (press Ctrl+C)
+  - Stop frontend (press Ctrl+C)
+
+STEP 2: Stop MySQL Service
+
+  net stop MySQL80
+  timeout /t 5
+
+STEP 3: Start MySQL Service
+
+  net start MySQL80
+  timeout /t 5
+
+STEP 4: Drop and Recreate Database
+
+  mysql -h localhost -u root -proot -e "DROP DATABASE IF EXISTS phone_directory;"
+  mysql -h localhost -u root -proot -e "CREATE DATABASE phone_directory;"
+
+STEP 5: Load Fresh Schema
+
+  cd c:\Gouri\PhoneAppNeptune
+  mysql -h localhost -u root -proot phone_directory < database_setup.sql
+
+STEP 6: Verify
+
+  mysql -h localhost -u root -proot phone_directory -e "SHOW TABLES;"
+  
+  Should show 10+ tables
+
+STEP 7: Reload Sample Data (Optional)
+
+  mysql -h localhost -u root -proot phone_directory < sample_data.sql
+
+STEP 8: Start All Services
+
+  - Backend: java -jar backend/target/employee-phone-directory-1.0.0.jar
+  - Frontend: cd frontend && npm start
+  - MySQL Workbench: Create new connection
+
+════════════════════════════════════════════════════════════════════════════════
+VERIFICATION CHECKLIST
+════════════════════════════════════════════════════════════════════════════════
+
+Before trying to connect in Workbench, verify:
+
+[ ] MySQL service is running
+    Command: netstat -ano | findstr :3306
+    Should show: TCP 0.0.0.0:3306 LISTENING
+
+[ ] Database exists
+    Command: mysql -h localhost -u root -proot -e "SHOW DATABASES;" | findstr phone_directory
+    Should show: phone_directory
+
+[ ] Tables exist
+    Command: mysql -h localhost -u root -proot phone_directory -e "SHOW TABLES;"
+    Should show: 10+ tables
+
+[ ] User is correct
+    Username: root
+    Password: root
+    Host: localhost
+
+[ ] Connection details are correct
+    Hostname: localhost (NOT 127.0.0.1)
+    Port: 3306
+    Database: phone_directory
+
+════════════════════════════════════════════════════════════════════════════════
+QUICK REFERENCE - DATABASE INFO
+════════════════════════════════════════════════════════════════════════════════
+
+Database Name:     phone_directory
+Default User:      root
+Default Password:  root
+Default Host:      localhost
+Default Port:      3306
+
+Connection String (JDBC):
+  jdbc:mysql://localhost:3306/phone_directory?useSSL=false&serverTimezone=UTC
+
+Connection String (Command Line):
+  mysql -h localhost -u root -proot -D phone_directory
+
+════════════════════════════════════════════════════════════════════════════════
+FILES THAT CAN HELP
+════════════════════════════════════════════════════════════════════════════════
+
+QUICK_FIX.bat
+  - Automated script to fix database issues
+  - Run this first if you have problems
+  - Location: c:\Gouri\PhoneAppNeptune\QUICK_FIX.bat
+
+TROUBLESHOOTING_SETUP.md
+  - Detailed troubleshooting guide
+  - Has all solutions and manual commands
+  - Location: c:\Gouri\PhoneAppNeptune\TROUBLESHOOTING_SETUP.md
+
+database_setup.sql
+  - MySQL DDL schema file
+  - Use if you need to reload schema
+  - Location: c:\Gouri\PhoneAppNeptune\database_setup.sql
+
+sample_data.sql
+  - Sample test data (optional)
+  - 20 employees, 8 departments, 43 messages
+  - Location: c:\Gouri\PhoneAppNeptune\sample_data.sql
+
+════════════════════════════════════════════════════════════════════════════════
+WHAT TO DO NOW
+════════════════════════════════════════════════════════════════════════════════
+
+1. Open Command Prompt
+
+2. Navigate to project:
+   cd c:\Gouri\PhoneAppNeptune
+
+3. Run the quick fix:
+   QUICK_FIX.bat
+
+4. Wait for success message
+
+5. Close and reopen MySQL Workbench
+
+6. Create new connection with the details provided
+
+7. Test connection
+
+8. If successful, start backend and frontend
+
+════════════════════════════════════════════════════════════════════════════════
+
+Generated: 2026-11-30
+If you're still having issues after following all these steps, let me know the
+exact error message you're seeing!
+
+════════════════════════════════════════════════════════════════════════════════

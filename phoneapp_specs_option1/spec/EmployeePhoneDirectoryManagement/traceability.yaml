@@ -1,0 +1,2015 @@
+function: EmployeePhoneDirectoryManagement
+generated_at: '2026-10-05T07:53:12Z'
+summary:
+  total_rules: 114
+  captured: 93
+  not_applicable: 21
+  unreachable: 0
+  delegated: 0
+  not_accounted_for: 0
+  reconciliation:
+    expected: 114
+    written: 114
+    shortfall: 0
+    ingest:
+      raw_total: 116
+      staged: 116
+      empty_rule_id: 0
+      empty_rule_text: 0
+      balanced: true
+  requirement_reconciliation:
+    rendered: 93
+    backed: 93
+    ungrounded: 0
+rules:
+- rule_id: d96d25d5_2fa0_48f0_ab31_5a1dedd3bdc7
+  program: DSN8MPG
+  disposition: not_applicable
+  reason: '[Rule text] All rules match noise text patterns'
+  rule_name: Prepare default not-found diagnostic message
+  rule_text: THE Diagnostic Message Formatter SHALL initialise the output message
+    with the prefix `'DSN8'`, the information code, the module identifier, and the
+    default text `'MESSAGE TEXT NOT FOUND '` so that an unmatched code still yields
+    a well-formed diagnostic
+- rule_id: a99f9483_49db_4502_be8b_0fb423a3f79f
+  program: DSN8MPG
+  disposition: not_applicable
+  reason: '[Rule text] All rules match noise text patterns'
+  rule_name: Resolve message text for known information codes
+  rule_text: WHEN the caller-supplied information code matches one of the 83 catalogued
+    codes ranging from `'001I'` through `'243E'`, THE Diagnostic Message Formatter
+    SHALL replace the default output with a diagnostic combining the prefix `'DSN8'`,
+    the information code, the module identifier, and the message text associated with
+    the matching catalogue entry; otherwise leave the previously prepared not-found
+    message in place
+- rule_id: 1f8cef70_ab7e_4d6f_a67c_0dfd48c2afef
+  program: DSN8CP3
+  disposition: captured
+  rule_name: Initiate phone directory inquiry
+  rule_text: WHEN the user submits a phone directory inquiry (`'D8PT'`), THE Phone
+    Directory Inquiry SHALL clear the output display area, reset the overflow indicator
+    to not-overflowed (`'0'B`), and capture the user's last-name and first-name search
+    criteria
+  req_id: REQ-F-001
+  traceability_lines:
+  - 1
+  - 272
+  - 273
+  - 277
+  - 279
+  - 280
+  - 282
+  - 283
+- rule_id: f0fae6bd_b361_4bad_959c_2dc422d1f8d6
+  program: DSN8CP3
+  disposition: captured
+  rule_name: Select search mode by last-name input
+  rule_text: WHEN the user's search criteria have been captured, THE Phone Directory
+    Inquiry SHALL list all employees when the last name is the wildcard sentinel (`'*'`);
+    otherwise, run a pattern-match search when the last name contains the wildcard
+    character (`'%'`) or is blank, or run an exact last-name search with optional
+    first-name pattern otherwise; substitute an all-wildcard value for blank last-name
+    or first-name fields and translate wildcard characters (`'%'`) to blanks before
+    querying
+  req_ids:
+  - REQ-F-003
+  - REQ-F-004
+  traceability_lines:
+  - 289
+  - 290
+  - 337
+  - 338
+  - 339
+  - 340
+  - 341
+  - 342
+  - 343
+  - 344
+  - 346
+  - 347
+  - 348
+  - 349
+  - 350
+  - 398
+  - 399
+  - 400
+  - 401
+  - 402
+  - 403
+  - 446
+  - 447
+- rule_id: b7bf8870_eb11_4bb5_a509_e11796166596
+  program: DSN8CP3
+  disposition: captured
+  rule_name: List all employees from directory
+  rule_text: WHILE the user has requested every employee be listed, THE Phone Directory
+    Inquiry SHALL retrieve every row from the phone directory view (`VPHONE`), copy
+    each department name (`DEPTNAME`) into the next on-screen list slot, increment
+    the row counter, and mark the paging flag on (`'1'B`) when any row is returned
+  req_id: REQ-F-002
+  traceability_lines:
+  - 241
+  - 242
+  - 243
+  - 292
+  - 294
+  - 295
+  - 297
+  - 307
+  - 308
+  - 309
+  - 316
+  - 327
+  - 328
+  - 329
+  - 331
+- rule_id: db78e307_81a0_40e2_a3a8_31bfbc0ae838
+  program: DSN8CP3
+  disposition: captured
+  rule_name: Pattern-match search on last and first name
+  rule_text: WHILE the user requested a pattern-match search on last name, THE Phone
+    Directory Inquiry SHALL retrieve matching rows from the phone directory view (`VPHONE`)
+    where last name and first name match the user's patterns, copy each department
+    name (`DEPTNAME`) into the next on-screen list slot, increment the row counter,
+    and mark the paging flag on (`'1'B`) when any row is returned
+  req_id: REQ-F-005
+  traceability_lines:
+  - 245
+  - 246
+  - 247
+  - 248
+  - 249
+  - 352
+  - 354
+  - 355
+  - 357
+  - 367
+  - 368
+  - 369
+  - 376
+  - 387
+  - 388
+  - 389
+  - 391
+- rule_id: d8880fd9_02ed_4456_ab68_e3715ad2586a
+  program: DSN8CP3
+  disposition: captured
+  rule_name: Exact last-name search with first-name pattern
+  rule_text: WHILE the user requested an exact last-name search with optional first-name
+    pattern, THE Phone Directory Inquiry SHALL retrieve matching rows from the phone
+    directory view (`VPHONE`) where last name equals the user's last name and first
+    name matches the user's first-name pattern, copy each department name (`DEPTNAME`)
+    into the next on-screen list slot, increment the row counter, and mark the paging
+    flag on (`'1'B`) when any row is returned
+  req_ids:
+  - REQ-F-006
+  - REQ-F-007
+  traceability_lines:
+  - 251
+  - 252
+  - 253
+  - 254
+  - 255
+  - 405
+  - 407
+  - 408
+  - 410
+  - 420
+  - 421
+  - 422
+  - 429
+  - 440
+  - 441
+  - 442
+  - 445
+- rule_id: 80de573a_b1b4_4f66_9613_0ac8572216d8
+  program: DSN8CP3
+  disposition: captured
+  rule_name: Notify user when no employees match
+  rule_text: IF no employee matches the user's search criteria (`SQLCODE = 100`),
+    THEN THE Phone Directory Inquiry SHALL obtain the 'no rows found' message (`'008I'`)
+    via the message service (`DSN8MPG`), place its text into the error display, and
+    present the inquiry screen with the error message to the user
+  req_id: REQ-F-009
+  traceability_lines:
+  - 299
+  - 300
+  - 301
+  - 302
+  - 303
+  - 304
+  - 305
+  - 359
+  - 360
+  - 361
+  - 362
+  - 363
+  - 364
+  - 365
+  - 412
+  - 413
+  - 414
+  - 415
+  - 416
+  - 417
+  - 418
+- rule_id: 0dcd5f34_0eb4_4369_8bcf_c819310f3973
+  program: DSN8CP3
+  disposition: captured
+  rule_name: Stop listing at fifteen employees
+  rule_text: WHEN the on-screen employee list reaches fifteen rows (`ProgramControl.row_counter
+    = 15`), THE Phone Directory Inquiry SHALL set the overflow indicator (`OFLOW`)
+    to overflowed (`'1'B`), retrieve the overflow-notice message (`'057I'`) via the
+    message service (`DSN8MPG`), and place its text into the overflow error output
+    area
+  req_id: REQ-F-008
+  traceability_lines:
+  - 318
+  - 319
+  - 320
+  - 321
+  - 322
+  - 323
+  - 378
+  - 379
+  - 380
+  - 381
+  - 382
+  - 383
+  - 431
+  - 432
+  - 433
+  - 434
+  - 435
+  - 436
+- rule_id: cbbc329c_fccf_4e77_8417_3d75c2401d00
+  program: DSN8CP3
+  disposition: captured
+  rule_name: Present employee list results to user
+  rule_text: WHEN the search produced at least one employee row (`PAGING = '1'B`),
+    THE Phone Directory Inquiry SHALL present the header, employee detail, and (when
+    the overflow indicator (`OFLOW`) is on (`'1'B`)) overflow-notice pages to the
+    user as a single paged display
+  req_id: REQ-F-010
+  traceability_lines:
+  - 449
+  - 450
+  - 452
+  - 453
+  - 454
+  - 455
+  - 457
+  - 458
+  - 460
+  - 461
+  - 462
+  - 464
+- rule_id: a0211a67_eb4d_43c0_a154_55b943c39a4a
+  program: DSN8MCG
+  disposition: not_applicable
+  reason: '[Pattern-classified] CICS/BMS platform mechanics'
+  rule_name: Resolve employee-not-exist erase message
+  rule_text: IF the message code (`MSGCODE`) equals `'006E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'EMPLOYEE DOES NOT EXIST, ERASE NOT
+    DONE'`
+- rule_id: b7ace4a9_3ebe_41cf_8f5e_8c02f62fe399
+  program: DSN8MCG
+  disposition: not_applicable
+  reason: '[Pattern-classified] CICS/BMS platform mechanics'
+  rule_name: Resolve department-not-exist erase message
+  rule_text: IF the message code (`MSGCODE`) equals `'016E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'DEPARTMENT DOES NOT EXIST, ERASE
+    NOT DONE'`
+- rule_id: f8573b9d_8adb_461c_922e_5ad6f17c8457
+  program: DSN8BC3
+  disposition: not_applicable
+  reason: '[Pattern-classified] PL/I condition-handler / error-structure plumbing'
+  rule_name: Read next input request
+  rule_text: THE Directory Request Driver SHALL read the next card from the input
+    stream (`CARDIN`) and signal end of input (`INPUT-SWITCH` = `'N'`) when none remain
+- rule_id: a771c7e1_cb86_4c5e_95b6_30838f7954cb
+  program: DSNTEJ2C
+  disposition: not_applicable
+  reason: '[Pattern-classified] CICS/BMS platform mechanics'
+  rule_name: Compile error-message routine only on successful DCLGEN
+  rule_text: 'WHEN the DCLGEN copybook regeneration completes with a return code below
+    4, THE Error-Message Routine Build SHALL precompile, compile, and link-edit the
+    error-message program (`DSN8MCG`) by delegating to the DB2 COBOL build procedure
+    (`DSNHICOB`), reading the SQL source from the sample library (`DSND10.SDSNSAMP`)
+    and host-variable copybooks from the regenerated source library (`DSND10.DBDG.SRCLIB.DATA`),
+    producing the database request module in `DSND10.DBDG.DBRMLIB.DATA` and the load
+    module in `DSND10.DBDG.RUNLIB.LOAD` (physical stores: `LKED.SYSLMOD`, `PC.SYSIN`,
+    `PC.SYSLIB`)'
+- rule_id: 07fae82c_2231_4daf_892d_b1f8aa0c5689
+  program: DSNTEJ2C
+  disposition: not_applicable
+  reason: '[Pattern-classified] CICS/BMS platform mechanics'
+  rule_name: Place executable module into runtime library
+  rule_text: THE Phone Program Preparation SHALL store the link-edited phone program
+    as member `DSN8BC3` in the runtime load library (`LKED.SYSLMOD`) using shared
+    access
+- rule_id: 3d38e03c_36d3_42e1_ac92_74f4fb2dbd5e
+  program: DSNTEJ2C
+  disposition: not_applicable
+  reason: '[Pattern-classified] CICS/BMS platform mechanics'
+  rule_name: Provide runtime module library for link-edit
+  rule_text: THE Phone Program Preparation SHALL make the runtime module library (`LKED.RUNLIB`)
+    available in shared mode so that previously built modules can be resolved during
+    link-editing
+- rule_id: b3da080c_03aa_4fbf_83a4_49f7a7f5789a
+  program: DSNTEJ2C
+  disposition: not_applicable
+  rule_name: Remove existing DCLGEN copybook members
+  rule_text: THE DCLGEN Copybook Maintenance SHALL delete the prior host-variable
+    copybook members (`DSN8MCDP`, `DSN8MCEM`, `DSN8MCDM`, `DSN8MCAD`, `DSN8MCA2`,
+    `DSN8MCCS`, `DSN8MCOV`, `DSN8MCDT`, `DSN8MCED`) from the DCLGEN source library
+    (`DSND10.DBDG.SRCLIB.DATA`) prior to regeneration
+  reason: '[LLM-classified] DCLGEN copybook deletion mechanics — platform-specific
+    source library maintenance with no business meaning in a modernised system'
+- rule_id: f49f56f7_88b1_4846_9be8_5dc5b517253a
+  program: DSNTEJ2C
+  disposition: not_applicable
+  rule_name: Connect to DB2 subsystem for DCLGEN
+  rule_text: THE DCLGEN Copybook Generator SHALL connect to the DB2 subsystem (`DBDG`)
+    before generating any host-variable copybooks
+  reason: '[LLM-classified] DB2 subsystem connection for DCLGEN — platform-specific
+    tooling connection mechanics'
+- rule_id: 5b843745_2d5c_4dc6_b68e_2e41e522ff21
+  program: DSNTEJ2C
+  disposition: not_applicable
+  rule_name: Generate department table copybook
+  rule_text: THE DCLGEN Copybook Generator SHALL generate the host-variable structure
+    (`PDEPT`) for the department table (`VDEPT`, owner `DSN8130`) in IBM COBOL and
+    add it as member `DSN8MCDP` to the source library (`DSND10.DBDG.SRCLIB.DATA`)
+  reason: '[LLM-classified] DCLGEN copybook generation for department table — host-variable
+    code generation mechanics'
+- rule_id: 2f9437b4_7e96_487c_8f55_62b4ae1cc6cb
+  program: DSNTEJ2C
+  disposition: not_applicable
+  rule_name: Generate employee table copybook
+  rule_text: THE DCLGEN Copybook Generator SHALL generate the host-variable structure
+    (`PEMP`) for the employee table (`VEMP`, owner `DSN8130`) in IBM COBOL and add
+    it as member `DSN8MCEM` to the source library (`DSND10.DBDG.SRCLIB.DATA`)
+  reason: '[LLM-classified] DCLGEN copybook generation for employee table — host-variable
+    code generation mechanics'
+- rule_id: eafbec5f_307f_4acc_afcb_093321700b9b
+  program: DSNTEJ2C
+  disposition: not_applicable
+  rule_name: Generate department-manager table copybook
+  rule_text: THE DCLGEN Copybook Generator SHALL generate the host-variable structure
+    (`PDEPMGR`) for the department-manager table (`VDEPMG1`, owner `DSN8130`) in IBM
+    COBOL and add it as member `DSN8MCDM` to the source library (`DSND10.DBDG.SRCLIB.DATA`)
+  reason: '[LLM-classified] DCLGEN copybook generation for department-manager table
+    — host-variable code generation mechanics'
+- rule_id: 5857e83d_1a91_46df_b9c4_a659567f191b
+  program: DSNTEJ2C
+  disposition: not_applicable
+  rule_name: Generate assembler-detail table copybook
+  rule_text: THE DCLGEN Copybook Generator SHALL generate the host-variable structure
+    (`PASTRDET`) for the assembler-detail table (`VASTRDE1`, owner `DSN8130`) in IBM
+    COBOL and add it as member `DSN8MCAD` to the source library (`DSND10.DBDG.SRCLIB.DATA`)
+  reason: '[LLM-classified] DCLGEN copybook generation for assembler-detail table
+    — host-variable code generation mechanics'
+- rule_id: e8abef12_13a0_4e88_9108_b3330e87d0e3
+  program: DSNTEJ2C
+  disposition: not_applicable
+  rule_name: Generate secondary assembler-detail copybook with renamed columns
+  rule_text: THE DCLGEN Copybook Generator SHALL generate the host-variable structure
+    (`PASTRDE2`) for the second assembler-detail table (`VASTRDE2`, owner `DSN8130`)
+    in IBM COBOL with the `ADE2` naming prefix and add it as member `DSN8MCA2` to
+    the source library (`DSND10.DBDG.SRCLIB.DATA`)
+  reason: '[LLM-classified] DCLGEN copybook generation for secondary assembler-detail
+    table — host-variable code generation mechanics'
+- rule_id: 19d11033_7f2f_46df_9bbb_0be7e160d422
+  program: DSNTEJ2C
+  disposition: not_applicable
+  rule_name: Generate connection table copybook
+  rule_text: THE DCLGEN Copybook Generator SHALL generate the host-variable structure
+    (`PCONA`) for the connection table (`VCONA`, owner `DSN8130`) in IBM COBOL and
+    add it as member `DSN8MCCS` to the source library (`DSND10.DBDG.SRCLIB.DATA`)
+  reason: '[LLM-classified] DCLGEN copybook generation for connection table — host-variable
+    code generation mechanics'
+- rule_id: 46c943df_9e41_4915_95b8_98cf6a99f198
+  program: DSNTEJ2C
+  disposition: not_applicable
+  rule_name: Generate option-value table copybook
+  rule_text: THE DCLGEN Copybook Generator SHALL generate the host-variable structure
+    (`POPTVAL`) for the option-value table (`VOPTVAL`, owner `DSN8130`) in IBM COBOL
+    and add it as member `DSN8MCOV` to the source library (`DSND10.DBDG.SRCLIB.DATA`)
+  reason: '[LLM-classified] DCLGEN copybook generation for option-value table — host-variable
+    code generation mechanics'
+- rule_id: 2b509f75_f595_4d5b_b90e_65548d43370e
+  program: DSNTEJ2C
+  disposition: not_applicable
+  rule_name: Generate display-text table copybook
+  rule_text: THE DCLGEN Copybook Generator SHALL generate the host-variable structure
+    (`PDSPTXT`) for the display-text table (`VDSPTXT`, owner `DSN8130`) in IBM COBOL
+    and add it as member `DSN8MCDT` to the source library (`DSND10.DBDG.SRCLIB.DATA`)
+  reason: '[LLM-classified] DCLGEN copybook generation for display-text table — host-variable
+    code generation mechanics'
+- rule_id: 2c98a9d9_d442_4e6e_a868_97319e21820a
+  program: DSNTEJ2C
+  disposition: not_applicable
+  rule_name: Generate employee-department table copybook
+  rule_text: THE DCLGEN Copybook Generator SHALL generate the host-variable structure
+    (`PEMPDPT1`) for the employee-department table (`VEMPDPT1`, owner `DSN8130`) in
+    IBM COBOL and add it as member `DSN8MCED` to the source library (`DSND10.DBDG.SRCLIB.DATA`)
+  reason: '[LLM-classified] DCLGEN copybook generation for employee-department table
+    — host-variable code generation mechanics'
+- rule_id: 993ea170_2ebe_40b0_8d88_296649018257
+  program: DSN8BC3
+  disposition: captured
+  rule_name: Report SQL error diagnostic
+  rule_text: 'WHEN an SQL error has been detected and must be reported, THE Database
+    Error Reporter SHALL obtain the SQL-error message text for message code `''060E''`
+    under application identifier `''DSN8BC3''`, combine it with the SQL return code,
+    and append the diagnostic line to the error report (physical store: `REPOUT`)'
+  req_id: REQ-F-034
+  traceability_lines:
+  - 292
+  - 293
+  - 302
+  - 303
+  - 333
+  - 561
+  - 563
+  - 564
+  - 565
+  - 566
+  - 567
+  - 568
+  - 569
+  - 570
+  - 571
+- rule_id: a17bf221_ee58_4896_8958_ffdccb30dff6
+  program: DSN8BC3
+  disposition: captured
+  rule_name: Handle message-service outcome
+  rule_text: 'WHEN the message-formatting service has completed its request for the
+    SQL-error text, THE Database Error Reporter SHALL when the service returned zero,
+    print each accumulated error-text entry up to ten; when the service returned non-zero,
+    request the format-error text for message code `''075E''` and append that diagnostic
+    line to the error report (physical store: `REPOUT`)'
+  req_id: REQ-F-035
+  traceability_lines:
+  - 573
+  - 574
+  - 575
+  - 576
+  - 578
+  - 579
+  - 580
+  - 581
+  - 582
+  - 583
+  - 584
+  - 585
+  - 586
+- rule_id: 941d11a3_a392_4018_9a32_74cd8614826b
+  program: DSN8BC3
+  disposition: captured
+  rule_name: Report rollback outcome
+  rule_text: 'WHEN the SQL return code following the rollback is available and must
+    be reported, and the return code is either zero (rollback succeeded) or non-zero
+    (rollback failed), THE Database Error Reporter SHALL select message code `''053I''`
+    when `SQLCODE` is zero or `''061E''` otherwise, obtain the matching text from
+    the message-formatting service, and append the rollback-outcome line to the error
+    report (physical store: `REPOUT`)'
+  req_id: REQ-F-036
+  traceability_lines:
+  - 598
+  - 600
+  - 601
+  - 602
+  - 603
+  - 604
+  - 606
+  - 607
+  - 608
+  - 609
+  - 610
+  - 611
+  - 612
+  - 613
+- rule_id: 4e8f8012_6394_46fd_bb43_6199e4d8f8c1
+  program: DSN8BC3
+  disposition: captured
+  rule_name: Print queued error-text entry
+  rule_text: 'WHEN an accumulated error-text entry is selected for printing, THE Database
+    Error Reporter SHALL append the selected `ERROR-TEXT` entry as a single line to
+    the error report (physical store: `REPOUT`)'
+  req_id: REQ-F-037
+  traceability_lines:
+  - 617
+  - 619
+  - 620
+  - 621
+- rule_id: c6aa75cb_364e_4cd0_bb5a_70c258799ce3
+  program: DSN8BC3
+  disposition: captured
+  rule_name: Prime input loop and iterate until exhausted
+  rule_text: 'WHILE input cards remain available on the input card source (`CARDIN`),
+    THE Card Input Driver SHALL read each card into the work area (`IOAREA`) and dispatch
+    it for processing, ending the loop when end-of-input is reached and the input
+    switch (`INPUT-SWITCH`) is set to `''N''` (physical stores: `CARDIN`, `REPOUT`)'
+  req_id: REQ-F-018
+  traceability_lines:
+  - 340
+  - 342
+  - 343
+  - 344
+  - 345
+  - 347
+  - 348
+  - 349
+  - 352
+  - 353
+  - 361
+  - 362
+- rule_id: 7fe9b586_1574_4cbe_9fa3_5149c1b42b29
+  program: DSN8BC3
+  disposition: captured
+  rule_name: Dispatch card by action code
+  rule_text: WHEN a card has been read into the work area (`IOAREA`) and carries an
+    action code (`ACTION`), THE Action Dispatcher SHALL route list requests (`'L'`)
+    to the list/lookup handler, route update requests (`'U'`) to the telephone-update
+    handler, and route any other action value to the default handler
+  req_id: REQ-F-019
+  traceability_lines:
+  - 364
+  - 372
+  - 373
+  - 375
+  - 376
+  - 377
+  - 538
+- rule_id: ff3147bd_90ff_4491_882f_f4ce2876003a
+  program: DSN8BC3
+  disposition: captured
+  rule_name: Apply new phone number to employee record
+  rule_text: WHEN a card with action code (`ACTION`) `'U'` has been dispatched to
+    the telephone-update handler, THE Telephone Update SHALL update the phone column
+    (`PHONENUMBER`) in the employee store (`VEMPLP`) to the card's new phone value
+    (`NEWNO`), for the row whose key column (`EMPLOYEENUMBER`) matches the card's
+    employee number (`ENO`)
+  req_id: REQ-F-020
+  traceability_lines:
+  - 540
+  - 541
+  - 542
+  - 543
+- rule_id: 1beaef2c_b211_4ce2_b143_22f53559a462
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Seed default message text and header
+  rule_text: THE Message Text Lookup SHALL stamp the caller-supplied message code
+    (`MSGCODE`) and module identifier (`MAJOR`) onto the output record and seed the
+    message text with the default `'MESSAGE TEXT NOT FOUND'` so unrecognised codes
+    return a visible fallback
+  req_id: REQ-F-038
+  traceability_lines:
+  - 126
+  - 127
+  - 128
+  - 129
+  - 130
+  - 131
+- rule_id: 899f09c0_3bc2_4677_993d_cfef7e330fcf
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve employee-not-found message
+  rule_text: WHEN the message code (`MSGCODE`) equals `'001I'`, THE Message Text Lookup
+    SHALL set the output message text to `'EMPLOYEE NOT FOUND'`
+  req_id: REQ-F-039
+  traceability_lines:
+  - 134
+  - 135
+  - 136
+  - 137
+  - 138
+  - 139
+- rule_id: aa84d939_84f9_42c5_a7b7_5c2411b80c1e
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve employee-added message
+  rule_text: WHEN the message code (`MSGCODE`) equals `'002I'`, THE Message Text Lookup
+    SHALL set the output message text to `'EMPLOYEE SUCCESSFULLY ADDED'`
+  req_id: REQ-F-040
+  traceability_lines:
+  - 140
+  - 141
+  - 142
+  - 143
+- rule_id: 7a6f3b15_73b8_45ae_b476_f92b95edd146
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve employee-erased message
+  rule_text: WHEN the message code (`MSGCODE`) equals `'003I'`, THE Message Text Lookup
+    SHALL set the output message text to `'EMPLOYEE SUCCESSFULLY ERASED'`
+  req_id: REQ-F-041
+  traceability_lines:
+  - 144
+  - 145
+  - 146
+  - 147
+- rule_id: 72dc18a0_bdb7_4249_b09a_0373dd650bfa
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve employee-updated message
+  rule_text: WHEN the message code (`MSGCODE`) equals `'004I'`, THE Message Text Lookup
+    SHALL set the output message text to `'EMPLOYEE SUCCESSFULLY UPDATED'`
+  req_id: REQ-F-042
+  traceability_lines:
+  - 148
+  - 149
+  - 150
+  - 151
+- rule_id: e1651506_8bc1_403f_ac6c_4143742ec4d1
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve employee-already-exists message
+  rule_text: IF the message code (`MSGCODE`) equals `'005E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'EMPLOYEE EXISTS ALREADY, ADD NOT
+    DONE'`
+  req_id: REQ-F-043
+  traceability_lines:
+  - 152
+  - 153
+  - 154
+  - 155
+- rule_id: 364b95b1_a785_4fad_9e26_ba595dd5adcf
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve employee-not-exist update message
+  rule_text: IF the message code (`MSGCODE`) equals `'007E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'EMPLOYEE DOES NOT EXIST, UPDATE
+    NOT DONE'`
+  req_id: REQ-F-044
+  traceability_lines:
+  - 160
+  - 161
+  - 162
+  - 163
+- rule_id: a658bd24_0d3a_4d13_97ae_0451f8cb1bbf
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve no-employees-in-table message
+  rule_text: WHEN the message code (`MSGCODE`) equals `'008I'`, THE Message Text Lookup
+    SHALL set the output message text to `'NO EMPLOYEE FOUND IN TABLE'`
+  req_id: REQ-F-045
+  traceability_lines:
+  - 164
+  - 165
+  - 166
+  - 167
+- rule_id: 45203d8c_0e0f_423b_b884_7d0449d32a22
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve department-not-found message
+  rule_text: WHEN the message code (`MSGCODE`) equals `'011I'`, THE Message Text Lookup
+    SHALL set the output message text to `'DEPARTMENT NOT FOUND'`
+  req_id: REQ-F-046
+  traceability_lines:
+  - 170
+  - 171
+  - 172
+  - 173
+  - 174
+- rule_id: 69a840e9_111e_4d0d_abd5_ee397a5cc25a
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve department-added message
+  rule_text: WHEN the message code (`MSGCODE`) equals `'012I'`, THE Message Text Lookup
+    SHALL set the output message text to `'DEPARTMENT SUCCESSFULLY ADDED'`
+  req_id: REQ-F-047
+  traceability_lines:
+  - 175
+  - 176
+  - 177
+  - 178
+- rule_id: 7ff03434_e3e8_4a66_b2d9_c5a1cda0dfad
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve department-erased message
+  rule_text: WHEN the message code (`MSGCODE`) equals `'013I'`, THE Message Text Lookup
+    SHALL set the output message text to `'DEPARTMENT SUCCESSFULLY ERASED'`
+  req_id: REQ-F-048
+  traceability_lines:
+  - 179
+  - 180
+  - 181
+  - 182
+- rule_id: f4e27f23_49fb_4e25_84a8_ddb50dd48123
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve department-updated message
+  rule_text: WHEN the message code (`MSGCODE`) equals `'014I'`, THE Message Text Lookup
+    SHALL set the output message text to `'DEPARTMENT SUCCESSFULLY UPDATED'`
+  req_id: REQ-F-049
+  traceability_lines:
+  - 183
+  - 184
+  - 185
+  - 186
+- rule_id: 6573ede9_7a70_4295_8988_ae28f1fcb7f7
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve department-already-exists message
+  rule_text: IF the message code (`MSGCODE`) equals `'015E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'DEPARTMENT EXISTS ALREADY, ADD NOT
+    DONE'`
+  req_id: REQ-F-050
+  traceability_lines:
+  - 187
+  - 188
+  - 189
+  - 190
+- rule_id: 5843331c_bde2_4dd1_af48_99a909844e90
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve department-not-exist update message
+  rule_text: IF the message code (`MSGCODE`) equals `'017E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'DEPARTMENT DOES NOT EXIST, UPDATE
+    NOT DONE'`
+  req_id: REQ-F-051
+  traceability_lines:
+  - 195
+  - 196
+  - 197
+  - 198
+- rule_id: 164f95e3_82fa_4033_930a_423793b31a8b
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve current-department-not-found message
+  rule_text: WHEN the message code (`MSGCODE`) equals `'018I'`, THE Message Text Lookup
+    SHALL set the output message text to `'CURRENT DEPARTMENT NOT FOUND'`
+  req_id: REQ-F-052
+  traceability_lines:
+  - 199
+  - 200
+  - 201
+  - 202
+- rule_id: 0829d9c0_4412_40ab_8d20_5feaca57935f
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve no-higher-department message
+  rule_text: IF the message code (`MSGCODE`) equals `'019E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'NO HIGHER DEPARTMENT EXISTS'`
+  req_id: REQ-F-053
+  traceability_lines:
+  - 203
+  - 204
+  - 205
+  - 206
+- rule_id: 06b68f31_2fa5_411d_8f7c_ccedf5bd5bcc
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve program-ended message
+  rule_text: WHEN the message code (`MSGCODE`) equals `'051I'`, THE Message Text Lookup
+    SHALL set the output message text to `'PROGRAM ENDED'`
+  req_id: REQ-F-054
+  traceability_lines:
+  - 209
+  - 210
+  - 211
+  - 212
+  - 213
+- rule_id: 56dd630d_7591_4900_b3ed_bf3ec9098761
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve rollback-successful message
+  rule_text: WHEN the message code (`MSGCODE`) equals `'053I'`, THE Message Text Lookup
+    SHALL set the output message text to `'ROLLBACK SUCCESSFUL, ALL UPDATES REMOVED'`
+  req_id: REQ-F-055
+  traceability_lines:
+  - 214
+  - 215
+  - 216
+  - 217
+- rule_id: ee952943_5764_40c1_8a49_54839a98d350
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve no-more-data message
+  rule_text: WHEN the message code (`MSGCODE`) equals `'056I'`, THE Message Text Lookup
+    SHALL set the output message text to `'NO MORE DATA TO DISPLAY'`
+  req_id: REQ-F-056
+  traceability_lines:
+  - 218
+  - 219
+  - 220
+  - 221
+- rule_id: 906c7abf_572a_4b78_93c2_2e1803f17683
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve database-error message
+  rule_text: IF the message code (`MSGCODE`) equals `'060E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'SQL ERROR, RETURN CODE IS:'`
+  req_id: REQ-F-057
+  traceability_lines:
+  - 224
+  - 225
+  - 226
+  - 227
+  - 228
+- rule_id: 4ef7a48b_9127_47ae_b2ee_1abbb0b84b74
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve rollback-failed message
+  rule_text: IF the message code (`MSGCODE`) equals `'061E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'ROLLBACK FAILED, RETURN CODE IS:'`
+  req_id: REQ-F-058
+  traceability_lines:
+  - 229
+  - 230
+  - 231
+  - 232
+- rule_id: 8a51ba9c_205b_4ae7_af3f_dfc3de39d052
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve no-object-selected message
+  rule_text: IF the message code (`MSGCODE`) equals `'062E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'AN OBJECT WAS NOT SELECTED'`
+  req_id: REQ-F-059
+  traceability_lines:
+  - 233
+  - 234
+  - 235
+  - 236
+- rule_id: 07d65b9c_5cc5_4a30_9e20_df5760ed300e
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve invalid-input-message status message
+  rule_text: IF the message code (`MSGCODE`) equals `'064E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'INVALID DL/I STC-CODE ON GU MSG'`
+  req_id: REQ-F-060
+  traceability_lines:
+  - 237
+  - 238
+  - 239
+  - 240
+- rule_id: 99120b78_35d3_4732_aed1_955905f372b2
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve invalid-output-message status message
+  rule_text: IF the message code (`MSGCODE`) equals `'065E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'INVALID DL/I STC-CODE ON ISRT MSG'`
+  req_id: REQ-F-061
+  traceability_lines:
+  - 241
+  - 242
+  - 243
+  - 244
+- rule_id: a840d91a_9468_47a0_8900_8a32854ab984
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve unsupported-function-key message
+  rule_text: IF the message code (`MSGCODE`) equals `'066E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'UNSUPPORTED PFK OR LOGIC ERROR'`
+  req_id: REQ-F-062
+  traceability_lines:
+  - 245
+  - 246
+  - 247
+  - 248
+- rule_id: 7558d6aa_3de6_4c53_a874_fe6101957e2c
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve unsupported-search-criteria message
+  rule_text: IF the message code (`MSGCODE`) equals `'067E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'UNSUPPORTED SEARCH CRITERIA FOR
+    OBJECT'`
+  req_id: REQ-F-063
+  traceability_lines:
+  - 249
+  - 250
+  - 251
+  - 252
+- rule_id: 85dda1e0_d8c2_45c0_830e_1a0a1b882946
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve invalid-request-type message
+  rule_text: IF the message code (`MSGCODE`) equals `'068E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'INVALID REQUEST, SHOULD BE ''L''
+    OR ''U'''`
+  req_id: REQ-F-064
+  traceability_lines:
+  - 253
+  - 254
+  - 255
+  - 256
+- rule_id: 573535aa_082c_4769_b7fc_409e28ea87c9
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve no-valid-selection message
+  rule_text: IF the message code (`MSGCODE`) equals `'069E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'NO VALID SELECTIONS QUALIFY FOR
+    THIS REQUEST'`
+  req_id: REQ-F-065
+  traceability_lines:
+  - 257
+  - 258
+  - 259
+  - 260
+- rule_id: eae3e8f6_36ca_495d_95ed_362ab80272c2
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve missing-configuration message
+  rule_text: IF the message code (`MSGCODE`) equals `'070E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'VITAL DATA IS MISSING IN TABLE ''TOPTVAL'''`
+  req_id: REQ-F-066
+  traceability_lines:
+  - 261
+  - 262
+  - 263
+  - 264
+- rule_id: a6fe13d1_a955_43a4_827e_bfb4406f177f
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve invalid-secondary-selection message
+  rule_text: IF the message code (`MSGCODE`) equals `'072E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'INVALID SELECTION ON SECONDARY SCREEN'`
+  req_id: REQ-F-067
+  traceability_lines:
+  - 265
+  - 266
+  - 267
+  - 268
+- rule_id: 383fc9f2_c145_4ef9_8a3a_6dc023f3cb24
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve line-number-not-found message
+  rule_text: IF the message code (`MSGCODE`) equals `'073E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'SPECIFIED LINE-NUMBER NOT FOUND
+    IN PREVIOUS SCREEN'`
+  req_id: REQ-F-068
+  traceability_lines:
+  - 269
+  - 270
+  - 271
+  - 272
+- rule_id: 85925455_b94a_4f7e_9fb1_f0b4790d0e07
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve search-data-too-long message
+  rule_text: IF the message code (`MSGCODE`) equals `'074E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'DATA IS TOO LONG FOR SEARCH CRITERIA'`
+  req_id: REQ-F-069
+  traceability_lines:
+  - 273
+  - 274
+  - 275
+  - 276
+- rule_id: 5e25e531_d312_4287_a2e6_4af6ee87a53c
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve message-format-routine-error message
+  rule_text: IF the message code (`MSGCODE`) equals `'075E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'MESSAGE FORMAT ROUTINE ERROR, RETURN
+    CODE IS:'`
+  req_id: REQ-F-070
+  traceability_lines:
+  - 277
+  - 278
+  - 279
+  - 280
+- rule_id: 8bb32952_d24b_4376_9c53_94960190375e
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve no-database-connection message
+  rule_text: IF the message code (`MSGCODE`) equals `'079E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'CONNECTION TO DB2 NOT ESTABLISHED'`
+  req_id: REQ-F-071
+  traceability_lines:
+  - 282
+  - 283
+  - 284
+  - 285
+- rule_id: ec4185ce_4d35_48a5_9756_6521d9badcb2
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve invalid-department-on-add message
+  rule_text: IF the message code (`MSGCODE`) equals `'200E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'INVALID DEPARTMENT NUMBER, EMPLOYEE
+    NOT ADDED'`
+  req_id: REQ-F-072
+  traceability_lines:
+  - 287
+  - 288
+  - 289
+  - 290
+- rule_id: 7f6dd440_6265_4e3f_a105_c39e3df2715d
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve employee-has-dependents-on-erase message
+  rule_text: IF the message code (`MSGCODE`) equals `'202E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'EMPLOYEE NUMBER HAS DEPENDENT ROWS,
+    NOT ERASED'`
+  req_id: REQ-F-073
+  traceability_lines:
+  - 292
+  - 293
+  - 294
+  - 295
+- rule_id: bb37386d_1372_4165_9742_12ad2b6e1de7
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve invalid-work-dept-on-update message
+  rule_text: IF the message code (`MSGCODE`) equals `'203E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'INVALID WORK DEPT, EMPLOYEE NOT
+    UPDATED'`
+  req_id: REQ-F-074
+  traceability_lines:
+  - 297
+  - 298
+  - 299
+  - 300
+- rule_id: fb62d41f_620d_4be2_bbb5_7f3da48f0b37
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve invalid-manager-on-add message
+  rule_text: IF the message code (`MSGCODE`) equals `'210E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'INVALID MGRNO, DEPARTMENT NOT ADDED'`
+  req_id: REQ-F-075
+  traceability_lines:
+  - 302
+  - 303
+  - 304
+  - 305
+- rule_id: 67a9cddc_c88f_4987_ae48_3f302c25a678
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve department-has-dependents-on-erase message
+  rule_text: IF the message code (`MSGCODE`) equals `'212E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'DEPARTMENT NUMBER HAS DEPENDENT
+    ROWS, NOT ERASED'`
+  req_id: REQ-F-076
+  traceability_lines:
+  - 307
+  - 308
+  - 309
+  - 310
+- rule_id: 4dd8a963_4d19_4e61_9619_9c85848b6b33
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve invalid-admin-dept-on-add message
+  rule_text: IF the message code (`MSGCODE`) equals `'213E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'INVALID ADMIN DEPT ID, DEPARTMENT
+    NOT ADDED'`
+  req_id: REQ-F-077
+  traceability_lines:
+  - 312
+  - 313
+  - 314
+  - 315
+- rule_id: 230bee66_0106_425f_9683_123f46347fbc
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve invalid-manager-on-update message
+  rule_text: IF the message code (`MSGCODE`) equals `'214E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'INVALID MANAGER ID, DEPARTMENT NOT
+    UPDATED'`
+  req_id: REQ-F-078
+  traceability_lines:
+  - 317
+  - 318
+  - 319
+  - 320
+- rule_id: ec40a583_4bfb_4d75_afac_fdf6c4998e33
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve invalid-admin-dept-on-update message
+  rule_text: IF the message code (`MSGCODE`) equals `'215E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'INVALID ADMIN DEPT ID, DEPARTMENT
+    NOT UPDATED'`
+  req_id: REQ-F-079
+  traceability_lines:
+  - 322
+  - 323
+  - 324
+  - 325
+- rule_id: 4147e02e_84ab_454d_9bfb_724c7d520589
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve dept-location-mismatch-on-add message
+  rule_text: IF the message code (`MSGCODE`) equals `'216E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'DEPT NOT AT SPECIFIED LOCATION,
+    EMPLOYEE NOT ADDED'`
+  req_id: REQ-F-080
+  traceability_lines:
+  - 327
+  - 328
+  - 329
+  - 330
+- rule_id: 8b78ced5_e7d0_4de5_a417_3655f2625333
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Resolve dept-location-mismatch-on-update message
+  rule_text: IF the message code (`MSGCODE`) equals `'217E'`, THEN THE Message Text
+    Lookup SHALL set the output message text to `'DEPT NOT AT SPECIFIED LOCATION,
+    EMP NOT UPDATED'`
+  req_id: REQ-F-081
+  traceability_lines:
+  - 332
+  - 333
+  - 334
+  - 335
+- rule_id: 4409739f_170d_4e9c_a05c_2841021860f7
+  program: DSN8MCG
+  disposition: captured
+  rule_name: Return assembled message to caller
+  rule_text: THE Message Text Lookup SHALL return the fully assembled 69-character
+    message record (`OMSG`) to the caller in the output parameter (`OUTMSG`)
+  req_id: REQ-F-082
+  traceability_lines:
+  - 338
+  - 339
+  - 340
+  - 341
+- rule_id: 843d3be6_cd42_423e_8907_e962e9a19ce1
+  program: DSNTEJ2C
+  disposition: captured
+  rule_name: Skip step after prior failure
+  rule_text: 'IF any preceding step completed with a severe error (return code greater
+    than 4), THEN THE Phone Directory Bind-and-Run Step SHALL skip execution of the
+    bind-and-run step and leave the current package and plan unchanged (physical store:
+    `DBRMLIB`)'
+  req_id: REQ-F-088
+  traceability_lines:
+  - 146
+  - 147
+  - 148
+  - 149
+  - 150
+  - 151
+  - 152
+  - 153
+- rule_id: e9353bed_ee55_4f50_b8f5_b55f36161591
+  program: DSNTEJ2C
+  disposition: captured
+  rule_name: Grant bind and execute privileges
+  rule_text: THE Phone Directory Authorisation SHALL set the current authorisation
+    identity to `IBMUSER` and grant bind and execute privileges on the phone directory
+    plan (`DSN8BH13`) to all users (`PUBLIC`)
+  req_id: REQ-F-089
+  traceability_lines:
+  - 154
+  - 155
+  - 156
+  - 157
+- rule_id: 717055ad_9f5f_47ac_a852_22e7b1dab1eb
+  program: DSNTEJ2C
+  disposition: captured
+  rule_name: Bind phone directory package
+  rule_text: THE Phone Directory Package Binder SHALL bind the phone directory package
+    (`DSN8BH13`) from the program module (`DSN8BC3`), replacing any existing package,
+    with cursor-stability isolation, current-data enforcement, EBCDIC encoding, and
+    compatibility level `V13R1M501`
+  req_id: REQ-F-090
+  traceability_lines:
+  - 158
+  - 159
+  - 160
+  - 161
+- rule_id: bf6e52d5_0e01_4e41_a764_adf6ae7ff07a
+  program: DSNTEJ2C
+  disposition: captured
+  rule_name: Bind phone directory plan
+  rule_text: THE Phone Directory Plan Binder SHALL bind the phone directory plan (`DSN8BH13`)
+    over the package list `DSN8BH13.*`, replacing any existing plan while retaining
+    prior authorisations, with cursor-stability isolation, current-data enforcement,
+    and EBCDIC encoding
+  req_id: REQ-F-091
+  traceability_lines:
+  - 162
+  - 163
+  - 164
+- rule_id: bdc49a40_8b50_4296_bacc_78933008fb90
+  program: DSNTEJ2C
+  disposition: captured
+  rule_name: Execute SQL authorisation utility
+  rule_text: THE SQL Utility Runner SHALL run the SQL utility (`DSNTIAD`) under plan
+    (`DSNTIA13`) to apply the authorisation grants prepared for the phone directory
+    plan
+  req_id: REQ-F-092
+  traceability_lines:
+  - 165
+  - 166
+- rule_id: de232d22_b9bb_4041_b8e1_a425ca04f963
+  program: DSNTEJ2C
+  disposition: captured
+  rule_name: Execute phone directory program
+  rule_text: THE Phone Directory Program Runner SHALL run the phone directory program
+    (`DSN8BC3`) under plan (`DSN8BH13`) to process the supplied directory requests
+  req_id: REQ-F-093
+  traceability_lines:
+  - 167
+  - 168
+  - 169
+- rule_id: e1013a5d_59a3_44f4_bcc1_0cf274686b26
+  program: DSNTEJ2C
+  disposition: captured
+  rule_name: Submit directory lookup and update requests
+  rule_text: WHEN a directory request record is read with its indicator (`CARDIN`)
+    set to `'L'` for lookup or `'U'` for update, THE Phone Directory Request Dispatcher
+    SHALL search the directory on the supplied name pattern when the indicator is
+    `'L'` (lookup), or apply the supplied telephone number to the matching directory
+    entry when the indicator is `'U'` (update)
+  req_id: REQ-F-033
+  traceability_lines:
+  - 170
+  - 171
+  - 172
+  - 173
+  - 174
+  - 175
+  - 176
+  - 177
+- rule_id: e20220bd_b411_4f4b_b013_9c3236e1ee52
+  program: DSNTEJ2C
+  disposition: captured
+  rule_name: Skip preparation after prior failure
+  rule_text: IF a prior step in the job has ended with a severity greater than the
+    acceptable threshold (`4`), THEN THE Phone Program Preparation SHALL bypass the
+    preparation of the phone sample program and leave any existing executable module
+    unchanged
+  req_id: REQ-F-083
+  traceability_lines:
+  - 126
+  - 128
+- rule_id: 263313ab_e736_4b0a_9a44_2291ac730f43
+  program: DSNTEJ2C
+  disposition: not_applicable
+  rule_name: Configure precompiler language options
+  rule_text: 'THE Phone Program Preparation SHALL apply the configured precompiler
+    and compiler options so that the phone sample program (`DSN8BC3`) is processed
+    as IBM COBOL with apostrophe-delimited literals, DB2 SQL rules, 31-digit decimal
+    precision, free-form source, reentrant output, and long uppercase program names
+    (physical stores: `LKED.RUNLIB`, `LKED.SYSLMOD`, `PC.DBRMLIB`, `PC.SYSIN`, `PC.SYSLIB`)'
+  reason: '[LLM-classified] Precompiler and compiler option configuration — build
+    toolchain mechanics with no runtime business meaning'
+- rule_id: a2444583_97a2_4fa2_a17c_a82a38a950d9
+  program: DSNTEJ2C
+  disposition: captured
+  rule_name: Provide database request module output location
+  rule_text: THE Phone Program Preparation SHALL store the database request module
+    produced from the phone sample program as member `DSN8BC3` in the database request
+    module store (`PC.DBRMLIB`) using shared access
+  req_id: REQ-F-084
+  traceability_lines:
+  - 132
+  - 133
+- rule_id: 002bfda7_934c_45ab_8453_31353e4acf02
+  program: DSNTEJ2C
+  disposition: captured
+  rule_name: Provide source copybook library
+  rule_text: THE Phone Program Preparation SHALL make the source copybook library
+    (`PC.SYSLIB`) available in shared mode so that COPY references in the phone sample
+    program can be resolved
+  req_id: REQ-F-085
+  traceability_lines:
+  - 134
+  - 135
+- rule_id: f6447547_75cf_48c2_b5aa_9f654aa6de95
+  program: DSNTEJ2C
+  disposition: captured
+  rule_name: Provide phone sample program source
+  rule_text: THE Phone Program Preparation SHALL read the phone sample program source
+    as member `DSN8BC3` from the sample source input (`PC.SYSIN`) using shared access
+  req_id: REQ-F-086
+  traceability_lines:
+  - 136
+  - 137
+- rule_id: cc49ee20_aefa_4878_999e_62741726f246
+  program: DSNTEJ2C
+  disposition: captured
+  rule_name: Include DB2 language interface and sample module
+  rule_text: THE Phone Program Preparation SHALL combine the compiled phone program
+    with the DB2 language interface module (`DSNELI`) from the source copybook library
+    and the general sample module (`DSN8MCG`) from the runtime module library when
+    producing the executable module
+  req_id: REQ-F-087
+  traceability_lines:
+  - 142
+  - 143
+  - 144
+- rule_id: bf682f9d_5b89_4544_b873_250481f4c2ee
+  program: DSN8BC3
+  disposition: captured
+  rule_name: Declare phone directory retrieval queries
+  rule_text: 'THE Phone Directory Retrieval SHALL define three retrieval modes against
+    the phone directory view (`VPHONE`): all employees, employees whose last and first
+    names match wildcard patterns, and employees with an exact last name combined
+    with a wildcard first name'
+  req_id: REQ-F-032
+- rule_id: 652ffecb_ad13_499d_a0a4_36ba4eb29d51
+  program: DSN8BC3
+  disposition: captured
+  rule_name: Drive card-by-card request processing
+  rule_text: 'WHILE input cards remain available on the input stream (`CARDIN`), THE
+    Directory Request Driver SHALL read each card from the input stream (`CARDIN`)
+    into the input area (`IOAREA`) and process it as a directory request, stopping
+    when the input is exhausted (`INPUT-SWITCH` = `''N''`) (physical stores: `REPOUT`)'
+  req_id: REQ-F-018
+  traceability_lines:
+  - 340
+  - 342
+  - 343
+  - 344
+  - 345
+  - 347
+  - 348
+  - 349
+  - 352
+  - 353
+- rule_id: a5d450ae_6955_4b5a_afd4_2b674a6c5e94
+  program: DSN8BC3
+  disposition: captured
+  rule_name: Emit report headings for each request
+  rule_text: 'WHEN an input request begins processing, THE Report Formatter SHALL
+    write the three heading lines (`REPHDR1`, `REPHDR2`, `REPHDR3`) to the report,
+    starting on a new page (physical store: `REPOUT`)'
+  req_id: REQ-F-021
+  traceability_lines:
+  - 361
+  - 362
+  - 364
+  - 365
+  - 366
+  - 367
+  - 368
+  - 369
+  - 370
+- rule_id: c79a877e_6e87_4710_a792_1ffcf64f7937
+  program: DSN8BC3
+  disposition: captured
+  rule_name: Dispatch request by action code
+  rule_text: WHEN an input request has been read and its action code (`ACTION`) is
+    examined, THE Request Dispatcher SHALL route the request to the listing function
+    when `ACTION` is `'L'`, to the telephone update function when `ACTION` is `'U'`,
+    and to the invalid-request handler otherwise
+  req_id: REQ-F-019
+  traceability_lines:
+  - 372
+  - 373
+  - 374
+  - 375
+  - 376
+  - 377
+  - 379
+- rule_id: 4afadeeb_42a6_4a0e_9bdf_70f777974fdf
+  program: DSN8BC3
+  disposition: captured
+  rule_name: Report invalid action request
+  rule_text: 'IF the action code (`ACTION`) on an input request is neither `''L''`
+    nor `''U''`, THEN THE Invalid Request Handler SHALL set the message code to the
+    invalid-request indicator (`''068E''`), delegate to the message formatting service
+    (`DSN8MCG`) to produce the message text, and write the formatted message to the
+    report (physical store: `REPOUT`)'
+  req_id: REQ-F-031
+  traceability_lines:
+  - 380
+  - 381
+  - 382
+  - 383
+  - 384
+  - 385
+  - 386
+- rule_id: 078bce27_0b1c_4aef_aa33_a46267b693ae
+  program: DSN8BC3
+  disposition: captured
+  rule_name: Choose employee listing strategy
+  rule_text: WHEN a listing request is dispatched, THE Listing Strategy Selector SHALL
+    substitute `'%'` for a blank last name, then invoke the full-directory listing
+    when the last name is `'*'`, the generic listing when the last name contains any
+    `'%'` character, or the specific listing otherwise
+  req_id: REQ-F-022
+  traceability_lines:
+  - 391
+  - 393
+  - 394
+  - 395
+  - 396
+  - 400
+  - 401
+  - 402
+  - 403
+  - 416
+  - 417
+  - 418
+  - 419
+  - 420
+  - 421
+  - 422
+  - 423
+  - 424
+  - 425
+- rule_id: 44a1a5c5_dd13_458e_8184_fb74572c3908
+  program: DSN8BC3
+  disposition: captured
+  rule_name: List all employees
+  rule_text: 'WHILE the full-directory retrieval (`TELE1`) is open and rows continue
+    to be returned successfully, THE Full-Directory Listing SHALL print each fetched
+    row of the phone directory view (`VPHONE`) as a directory line; when the retrieval
+    returns no rows at all, write the no-employees-found message (`''008I''`) to the
+    report via the message formatting service (`DSN8MCG`) (physical stores: `REPOUT`)'
+  req_id: REQ-F-023
+  traceability_lines:
+  - 287
+  - 288
+  - 289
+  - 290
+  - 428
+  - 430
+  - 431
+  - 432
+  - 434
+  - 435
+  - 437
+  - 438
+  - 439
+  - 440
+  - 441
+  - 442
+  - 443
+  - 444
+  - 445
+  - 447
+  - 448
+  - 450
+  - 451
+- rule_id: ef437ef3_4250_45d5_9cb2_aaaaae0bfd4b
+  program: DSN8BC3
+  disposition: captured
+  rule_name: Print line and fetch next for full listing
+  rule_text: 'WHILE the full-directory retrieval loop (`TELE1`) is active, THE Full-Directory
+    Listing SHALL print the current employee row and fetch the next from the retrieval
+    (`TELE1`) (physical store: `VPHONE`)'
+  req_id: REQ-F-024
+  traceability_lines:
+  - 287
+  - 288
+  - 289
+  - 290
+  - 453
+  - 454
+  - 455
+- rule_id: 3a7887e9_f569_4a26_8d9e_3878939e5175
+  program: DSN8BC3
+  disposition: captured
+  rule_name: List employees by name pattern
+  rule_text: 'WHILE the pattern retrieval (`TELE2`) is open and rows matching the
+    supplied last-name and first-name patterns continue to be returned successfully,
+    THE Generic Listing SHALL print each matching row of the phone directory view
+    (`VPHONE`) as a directory line; when the retrieval returns no matching rows, write
+    the no-employees-found message (`''008I''`) to the report via the message formatting
+    service (`DSN8MCG`) (physical stores: `REPOUT`)'
+  req_id: REQ-F-025
+  traceability_lines:
+  - 295
+  - 296
+  - 297
+  - 298
+  - 299
+  - 300
+  - 458
+  - 460
+  - 461
+  - 462
+  - 464
+  - 465
+  - 467
+  - 468
+  - 469
+  - 470
+  - 471
+  - 472
+  - 473
+  - 474
+  - 475
+  - 477
+  - 478
+  - 480
+  - 481
+- rule_id: beb15594_68a7_49cc_bb10_9c356e96ddd8
+  program: DSN8BC3
+  disposition: captured
+  rule_name: Print line and fetch next for generic listing
+  rule_text: 'WHILE the pattern retrieval loop (`TELE2`) is active, THE Generic Listing
+    SHALL print the current employee row and fetch the next from the retrieval (`TELE2`)
+    (physical store: `VPHONE`)'
+  req_id: REQ-F-026
+  traceability_lines:
+  - 295
+  - 296
+  - 297
+  - 298
+  - 299
+  - 300
+  - 483
+  - 484
+  - 485
+- rule_id: ec1ab1f9_fb79_45a1_b39a_c530b6189dd9
+  program: DSN8BC3
+  disposition: captured
+  rule_name: List employees by exact last name
+  rule_text: 'WHILE the exact-last-name retrieval (`TELE3`) is open and rows matching
+    the supplied last name and first-name pattern continue to be returned successfully,
+    THE Specific Listing SHALL print each matching row of the phone directory view
+    (`VPHONE`) as a directory line; when the retrieval returns no matching rows, write
+    the no-employees-found message (`''008I''`) to the report via the message formatting
+    service (`DSN8MCG`) (physical stores: `REPOUT`)'
+  req_id: REQ-F-027
+  traceability_lines:
+  - 305
+  - 306
+  - 307
+  - 308
+  - 309
+  - 310
+  - 488
+  - 490
+  - 491
+  - 492
+  - 494
+  - 495
+  - 497
+  - 498
+  - 499
+  - 500
+  - 501
+  - 502
+  - 503
+  - 504
+  - 505
+  - 507
+  - 508
+  - 510
+  - 511
+- rule_id: 354a27db_4d7b_4928_82e3_da29513ada59
+  program: DSN8BC3
+  disposition: captured
+  rule_name: Print line and fetch next for specific listing
+  rule_text: 'WHILE the exact-last-name retrieval loop (`TELE3`) is active, THE Specific
+    Listing SHALL print the current employee row and fetch the next from the retrieval
+    (`TELE3`) (physical store: `VPHONE`)'
+  req_id: REQ-F-028
+  traceability_lines:
+  - 305
+  - 306
+  - 307
+  - 308
+  - 309
+  - 310
+  - 513
+  - 514
+  - 515
+- rule_id: 0c6ee687_10e9_4177_883a_e78464d2f2e1
+  program: DSN8BC3
+  disposition: captured
+  rule_name: Format and write directory line
+  rule_text: WHEN an employee row has been fetched from any of the retrievals, THE
+    Report Formatter SHALL compose the directory line from the fetched record (`REPOUT`)'s
+    last name, first name, middle initial, telephone extension, employee number, department
+    number, and department name, and write it to the report
+  req_id: REQ-F-029
+  traceability_lines:
+  - 518
+  - 520
+  - 521
+  - 522
+  - 523
+  - 524
+  - 525
+  - 526
+  - 527
+  - 528
+  - 529
+  - 530
+  - 531
+- rule_id: 4081ab22_8eff_404c_a2ba_4be62255bed0
+  program: DSN8BC3
+  disposition: captured
+  rule_name: Report telephone update outcome
+  rule_text: 'WHEN a telephone update request has been attempted, THE Telephone Update
+    Reporter SHALL set the message code to the update-successful indicator (`''004I''`)
+    when the update succeeded (`SQLCODE` = 0) or to the update-failed indicator (`''007E''`)
+    otherwise, delegate to the message formatting service (`DSN8MCG`) to produce the
+    message text, and write the formatted message to the report (physical store: `REPOUT`)'
+  req_id: REQ-F-030
+  traceability_lines:
+  - 538
+  - 540
+  - 544
+  - 545
+  - 546
+  - 547
+  - 548
+  - 549
+  - 550
+  - 551
+  - 552
+  - 553
+  - 554
+  - 555
+  - 556
+  - 557
+  - 558
+- rule_id: 97651bb5_ce51_4531_8563_c198750c90a5
+  program: DSN8CP3
+  disposition: captured
+  rule_name: Prepare phone directory lookup queries
+  rule_text: THE Phone Directory Search SHALL prepare the three directory queries
+    - full list, last-and-first-name pattern match, and exact-last-name with first-name
+    pattern - against the phone directory (`VPHONE`)
+  req_id: REQ-F-011
+  traceability_lines:
+  - 1
+  - 241
+  - 242
+  - 243
+  - 245
+  - 246
+  - 247
+  - 248
+  - 249
+  - 251
+  - 252
+  - 253
+  - 254
+  - 255
+- rule_id: 72f8c723_3494_4229_9ee3_b9343c529fe5
+  program: DSN8CP3
+  disposition: not_applicable
+  rule_name: Initialize screen output area
+  rule_text: THE Screen Output Preparation SHALL clear the screen output area and
+    reset the overflow indicator (`OFLOW`) to false (`'0'B`)
+  reason: '[LLM-classified] Screen output buffer initialization and overflow indicator
+    reset — presentation mechanics with no business meaning'
+- rule_id: b612c084_7a52_4d21_b12a_1252745c13ac
+  program: DSN8CP3
+  disposition: captured
+  rule_name: Capture submitted phone updates
+  rule_text: THE Phone Update Intake SHALL capture the operator's submitted phone-change
+    batch and clear the status message field (`EMSGI`) for the follow-up display
+  req_id: REQ-F-012
+  traceability_lines:
+  - 479
+  - 480
+  - 481
+  - 482
+  - 483
+- rule_id: fbabb20f_fe60_470b_a16f_15746f6d5198
+  program: DSN8CP3
+  disposition: captured
+  rule_name: Skip rows with no new number entered
+  rule_text: WHEN a submitted row's entered new-number length (`NEWNOL`) is zero (`0`),
+    THE Phone Update Row Filter SHALL skip the row and take no further action for
+    it
+  req_id: REQ-F-013
+  traceability_lines:
+  - 485
+  - 486
+  - 487
+  - 488
+  - 511
+  - 512
+- rule_id: 0cb862d2_48c0_4a1b_b221_c9155c19092e
+  program: DSN8CP3
+  disposition: captured
+  rule_name: Apply new phone number to employee
+  rule_text: WHEN a submitted row contains a new phone number for an employee, THE
+    Employee Phone Update SHALL update the employee phone directory (`VEMPLP`) by
+    setting the phone number (`PHONENUMBER`) for the given employee number (`EMPLOYEENUMBER`)
+  req_id: REQ-F-014
+  traceability_lines:
+  - 489
+  - 490
+  - 492
+  - 493
+  - 494
+- rule_id: 4bdea2cb_bdba_43ad_b9bd_3b4062076d76
+  program: DSN8CP3
+  disposition: captured
+  rule_name: Halt batch on first failed update
+  rule_text: IF an employee phone update does not complete successfully (`SQLCODE`
+    not equal to `0`), THEN THE Phone Update Error Handler SHALL obtain the error
+    message for identifier `'007E'` via the message service (`DSN8MPG`), display it
+    on the error screen (`DSN8CU3`), and halt further row processing
+  req_id: REQ-F-015
+  traceability_lines:
+  - 496
+  - 497
+  - 498
+  - 499
+  - 500
+  - 501
+  - 502
+  - 503
+- rule_id: 9b5be2f8_f391_420b_ae99_51a00c5ae2a6
+  program: DSN8CP3
+  disposition: captured
+  rule_name: Confirm successful phone update
+  rule_text: WHEN an employee phone update completes successfully, THE Phone Update
+    Confirmation SHALL retrieve the informational message for identifier `'004I'`
+    via the message service (`DSN8MPG`) and place it in the status message field (`EMSGI`)
+    for later display
+  req_id: REQ-F-016
+  traceability_lines:
+  - 506
+  - 507
+  - 508
+  - 509
+  - 510
+- rule_id: dc339c64_41eb_4a1b_9064_db63b9caad27
+  program: DSN8CP3
+  disposition: captured
+  rule_name: Return operator to name-search screen
+  rule_text: WHEN all submitted phone-update rows have been processed without a failure,
+    THE Name-Search Screen Navigation SHALL present the name-search screens (`DSN8CN3`
+    and `DSN8CN2`) with the latest confirmation message in the status area
+  req_id: REQ-F-017
+  traceability_lines:
+  - 514
+  - 515
+requirements:
+- req_id: REQ-F-001
+  rule_ids:
+  - 1f8cef70_ab7e_4d6f_a67c_0dfd48c2afef
+- req_id: REQ-F-002
+  rule_ids:
+  - b7bf8870_eb11_4bb5_a509_e11796166596
+- req_id: REQ-F-003
+  rule_ids:
+  - f0fae6bd_b361_4bad_959c_2dc422d1f8d6
+- req_id: REQ-F-004
+  rule_ids:
+  - f0fae6bd_b361_4bad_959c_2dc422d1f8d6
+- req_id: REQ-F-005
+  rule_ids:
+  - db78e307_81a0_40e2_a3a8_31bfbc0ae838
+- req_id: REQ-F-006
+  rule_ids:
+  - d8880fd9_02ed_4456_ab68_e3715ad2586a
+- req_id: REQ-F-007
+  rule_ids:
+  - d8880fd9_02ed_4456_ab68_e3715ad2586a
+- req_id: REQ-F-008
+  rule_ids:
+  - 0dcd5f34_0eb4_4369_8bcf_c819310f3973
+- req_id: REQ-F-009
+  rule_ids:
+  - 80de573a_b1b4_4f66_9613_0ac8572216d8
+- req_id: REQ-F-010
+  rule_ids:
+  - cbbc329c_fccf_4e77_8417_3d75c2401d00
+- req_id: REQ-F-011
+  rule_ids:
+  - 97651bb5_ce51_4531_8563_c198750c90a5
+- req_id: REQ-F-012
+  rule_ids:
+  - b612c084_7a52_4d21_b12a_1252745c13ac
+- req_id: REQ-F-013
+  rule_ids:
+  - fbabb20f_fe60_470b_a16f_15746f6d5198
+- req_id: REQ-F-014
+  rule_ids:
+  - 0cb862d2_48c0_4a1b_b221_c9155c19092e
+- req_id: REQ-F-015
+  rule_ids:
+  - 4bdea2cb_bdba_43ad_b9bd_3b4062076d76
+- req_id: REQ-F-016
+  rule_ids:
+  - 9b5be2f8_f391_420b_ae99_51a00c5ae2a6
+- req_id: REQ-F-017
+  rule_ids:
+  - dc339c64_41eb_4a1b_9064_db63b9caad27
+- req_id: REQ-F-018
+  rule_ids:
+  - c6aa75cb_364e_4cd0_bb5a_70c258799ce3
+  - 652ffecb_ad13_499d_a0a4_36ba4eb29d51
+- req_id: REQ-F-019
+  rule_ids:
+  - 7fe9b586_1574_4cbe_9fa3_5149c1b42b29
+  - c79a877e_6e87_4710_a792_1ffcf64f7937
+- req_id: REQ-F-020
+  rule_ids:
+  - ff3147bd_90ff_4491_882f_f4ce2876003a
+- req_id: REQ-F-021
+  rule_ids:
+  - a5d450ae_6955_4b5a_afd4_2b674a6c5e94
+- req_id: REQ-F-022
+  rule_ids:
+  - 078bce27_0b1c_4aef_aa33_a46267b693ae
+- req_id: REQ-F-023
+  rule_ids:
+  - 44a1a5c5_dd13_458e_8184_fb74572c3908
+- req_id: REQ-F-024
+  rule_ids:
+  - ef437ef3_4250_45d5_9cb2_aaaaae0bfd4b
+- req_id: REQ-F-025
+  rule_ids:
+  - 3a7887e9_f569_4a26_8d9e_3878939e5175
+- req_id: REQ-F-026
+  rule_ids:
+  - beb15594_68a7_49cc_bb10_9c356e96ddd8
+- req_id: REQ-F-027
+  rule_ids:
+  - ec1ab1f9_fb79_45a1_b39a_c530b6189dd9
+- req_id: REQ-F-028
+  rule_ids:
+  - 354a27db_4d7b_4928_82e3_da29513ada59
+- req_id: REQ-F-029
+  rule_ids:
+  - 0c6ee687_10e9_4177_883a_e78464d2f2e1
+- req_id: REQ-F-030
+  rule_ids:
+  - 4081ab22_8eff_404c_a2ba_4be62255bed0
+- req_id: REQ-F-031
+  rule_ids:
+  - 4afadeeb_42a6_4a0e_9bdf_70f777974fdf
+- req_id: REQ-F-032
+  rule_ids:
+  - bf682f9d_5b89_4544_b873_250481f4c2ee
+- req_id: REQ-F-033
+  rule_ids:
+  - e1013a5d_59a3_44f4_bcc1_0cf274686b26
+- req_id: REQ-F-034
+  rule_ids:
+  - 993ea170_2ebe_40b0_8d88_296649018257
+- req_id: REQ-F-035
+  rule_ids:
+  - a17bf221_ee58_4896_8958_ffdccb30dff6
+- req_id: REQ-F-036
+  rule_ids:
+  - 941d11a3_a392_4018_9a32_74cd8614826b
+- req_id: REQ-F-037
+  rule_ids:
+  - 4e8f8012_6394_46fd_bb43_6199e4d8f8c1
+- req_id: REQ-F-038
+  rule_ids:
+  - 1beaef2c_b211_4ce2_b143_22f53559a462
+- req_id: REQ-F-039
+  rule_ids:
+  - 899f09c0_3bc2_4677_993d_cfef7e330fcf
+- req_id: REQ-F-040
+  rule_ids:
+  - aa84d939_84f9_42c5_a7b7_5c2411b80c1e
+- req_id: REQ-F-041
+  rule_ids:
+  - 7a6f3b15_73b8_45ae_b476_f92b95edd146
+- req_id: REQ-F-042
+  rule_ids:
+  - 72dc18a0_bdb7_4249_b09a_0373dd650bfa
+- req_id: REQ-F-043
+  rule_ids:
+  - e1651506_8bc1_403f_ac6c_4143742ec4d1
+- req_id: REQ-F-044
+  rule_ids:
+  - 364b95b1_a785_4fad_9e26_ba595dd5adcf
+- req_id: REQ-F-045
+  rule_ids:
+  - a658bd24_0d3a_4d13_97ae_0451f8cb1bbf
+- req_id: REQ-F-046
+  rule_ids:
+  - 45203d8c_0e0f_423b_b884_7d0449d32a22
+- req_id: REQ-F-047
+  rule_ids:
+  - 69a840e9_111e_4d0d_abd5_ee397a5cc25a
+- req_id: REQ-F-048
+  rule_ids:
+  - 7ff03434_e3e8_4a66_b2d9_c5a1cda0dfad
+- req_id: REQ-F-049
+  rule_ids:
+  - f4e27f23_49fb_4e25_84a8_ddb50dd48123
+- req_id: REQ-F-050
+  rule_ids:
+  - 6573ede9_7a70_4295_8988_ae28f1fcb7f7
+- req_id: REQ-F-051
+  rule_ids:
+  - 5843331c_bde2_4dd1_af48_99a909844e90
+- req_id: REQ-F-052
+  rule_ids:
+  - 164f95e3_82fa_4033_930a_423793b31a8b
+- req_id: REQ-F-053
+  rule_ids:
+  - 0829d9c0_4412_40ab_8d20_5feaca57935f
+- req_id: REQ-F-054
+  rule_ids:
+  - 06b68f31_2fa5_411d_8f7c_ccedf5bd5bcc
+- req_id: REQ-F-055
+  rule_ids:
+  - 56dd630d_7591_4900_b3ed_bf3ec9098761
+- req_id: REQ-F-056
+  rule_ids:
+  - ee952943_5764_40c1_8a49_54839a98d350
+- req_id: REQ-F-057
+  rule_ids:
+  - 906c7abf_572a_4b78_93c2_2e1803f17683
+- req_id: REQ-F-058
+  rule_ids:
+  - 4ef7a48b_9127_47ae_b2ee_1abbb0b84b74
+- req_id: REQ-F-059
+  rule_ids:
+  - 8a51ba9c_205b_4ae7_af3f_dfc3de39d052
+- req_id: REQ-F-060
+  rule_ids:
+  - 07d65b9c_5cc5_4a30_9e20_df5760ed300e
+- req_id: REQ-F-061
+  rule_ids:
+  - 99120b78_35d3_4732_aed1_955905f372b2
+- req_id: REQ-F-062
+  rule_ids:
+  - a840d91a_9468_47a0_8900_8a32854ab984
+- req_id: REQ-F-063
+  rule_ids:
+  - 7558d6aa_3de6_4c53_a874_fe6101957e2c
+- req_id: REQ-F-064
+  rule_ids:
+  - 85dda1e0_d8c2_45c0_830e_1a0a1b882946
+- req_id: REQ-F-065
+  rule_ids:
+  - 573535aa_082c_4769_b7fc_409e28ea87c9
+- req_id: REQ-F-066
+  rule_ids:
+  - eae3e8f6_36ca_495d_95ed_362ab80272c2
+- req_id: REQ-F-067
+  rule_ids:
+  - a6fe13d1_a955_43a4_827e_bfb4406f177f
+- req_id: REQ-F-068
+  rule_ids:
+  - 383fc9f2_c145_4ef9_8a3a_6dc023f3cb24
+- req_id: REQ-F-069
+  rule_ids:
+  - 85925455_b94a_4f7e_9fb1_f0b4790d0e07
+- req_id: REQ-F-070
+  rule_ids:
+  - 5e25e531_d312_4287_a2e6_4af6ee87a53c
+- req_id: REQ-F-071
+  rule_ids:
+  - 8bb32952_d24b_4376_9c53_94960190375e
+- req_id: REQ-F-072
+  rule_ids:
+  - ec4185ce_4d35_48a5_9756_6521d9badcb2
+- req_id: REQ-F-073
+  rule_ids:
+  - 7f6dd440_6265_4e3f_a105_c39e3df2715d
+- req_id: REQ-F-074
+  rule_ids:
+  - bb37386d_1372_4165_9742_12ad2b6e1de7
+- req_id: REQ-F-075
+  rule_ids:
+  - fb62d41f_620d_4be2_bbb5_7f3da48f0b37
+- req_id: REQ-F-076
+  rule_ids:
+  - 67a9cddc_c88f_4987_ae48_3f302c25a678
+- req_id: REQ-F-077
+  rule_ids:
+  - 4dd8a963_4d19_4e61_9619_9c85848b6b33
+- req_id: REQ-F-078
+  rule_ids:
+  - 230bee66_0106_425f_9683_123f46347fbc
+- req_id: REQ-F-079
+  rule_ids:
+  - ec40a583_4bfb_4d75_afac_fdf6c4998e33
+- req_id: REQ-F-080
+  rule_ids:
+  - 4147e02e_84ab_454d_9bfb_724c7d520589
+- req_id: REQ-F-081
+  rule_ids:
+  - 8b78ced5_e7d0_4de5_a417_3655f2625333
+- req_id: REQ-F-082
+  rule_ids:
+  - 4409739f_170d_4e9c_a05c_2841021860f7
+- req_id: REQ-F-083
+  rule_ids:
+  - e20220bd_b411_4f4b_b013_9c3236e1ee52
+- req_id: REQ-F-084
+  rule_ids:
+  - a2444583_97a2_4fa2_a17c_a82a38a950d9
+- req_id: REQ-F-085
+  rule_ids:
+  - 002bfda7_934c_45ab_8453_31353e4acf02
+- req_id: REQ-F-086
+  rule_ids:
+  - f6447547_75cf_48c2_b5aa_9f654aa6de95
+- req_id: REQ-F-087
+  rule_ids:
+  - cc49ee20_aefa_4878_999e_62741726f246
+- req_id: REQ-F-088
+  rule_ids:
+  - 843d3be6_cd42_423e_8907_e962e9a19ce1
+- req_id: REQ-F-089
+  rule_ids:
+  - e9353bed_ee55_4f50_b8f5_b55f36161591
+- req_id: REQ-F-090
+  rule_ids:
+  - 717055ad_9f5f_47ac_a852_22e7b1dab1eb
+- req_id: REQ-F-091
+  rule_ids:
+  - bf6e52d5_0e01_4e41_a764_adf6ae7ff07a
+- req_id: REQ-F-092
+  rule_ids:
+  - bdc49a40_8b50_4296_bacc_78933008fb90
+- req_id: REQ-F-093
+  rule_ids:
+  - de232d22_b9bb_4041_b8e1_a425ca04f963

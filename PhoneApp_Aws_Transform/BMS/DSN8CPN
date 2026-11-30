@@ -1,0 +1,151 @@
+**********************************************************************
+*                                                                    *
+*   MODULE NAME = DSN8CPN                                            *
+*                                                                    *
+*   DESCRIPTIVE NAME = CICS PL/I  BMS MAP FOR PHONE PROGRAM, MENU 1  *
+*                                                                    *
+*     COPYRIGHT = 5740-XYR (C) COPYRIGHT IBM CORP 1982, 1985         *
+*     REFER TO COPYRIGHT INSTRUCTIONS FORM NUMBER G120-2083          *
+*                                                                    *
+*     STATUS = RELEASE 2, LEVEL 0                                    *
+*                                                                    *
+*   FUNCTION =                                                       *
+*      PROVIDES THE CICS PL/I  BMS MAP FOR THE FIRST  SCREEN  OF     *
+*      THE SAMPLE PHONE APPLICATION.                                 *
+*                                                                    *
+*   NOTES =                                                          *
+*      DEPENDENCIES = NONE                                           *
+*                                                                    *
+*      RESTRICTIONS = NONE                                           *
+*                                                                    *
+*      REGISTER CONVENTIONS = NONE, NO EXECUTABLE CODE               *
+*                                                                    *
+*   MODULE TYPE = PROCEDURE                                          *
+*                                                                    *
+*      PROCESSOR =  ASSEMBLER XF OR H                                *
+*                                                                    *
+*      MODULE SIZE = SEE ASSEMBLER LISTING                           *
+*                                                                    *
+*      ATTRIBUTES = REUSABLE                                         *
+*                                                                    *
+*   ENTRY POINT = DSN8CPN                                            *
+*                                                                    *
+*      PURPOSE = SEE FUNCTION                                        *
+*                                                                    *
+*      LINKAGE = NONE                                                *
+*                                                                    *
+*      INPUT = NONE                                                  *
+*                                                                    *
+*      OUTPUT = NONE                                                 *
+*                                                                    *
+*                                                                    *
+*   EXIT-NORMAL = NONE                                               *
+*                                                                    *
+*   EXIT-ERROR = NONE                                                *
+*                                                                    *
+*      RETURN CODE = NONE                                            *
+*         REASON CODE = NONE                                         *
+*                                                                    *
+*      ABEND CODES = NONE                                            *
+*                                                                    *
+*      ERROR-MESSAGES = NONE                                         *
+*                                                                    *
+*   EXTERNAL REFERENCES =                                            *
+*      ROUTINES/SERVICES = NONE                                      *
+*                                                                    *
+*      DATA-AREAS = NONE                                             *
+*                                                                    *
+*      CONTROL-BLOCKS = NONE                                         *
+*                                                                    *
+*      MACROS         =                                              *
+*         DFHMDF              - CICS BMS MAP FIELD DESCRIPTION       *
+*         DFHMDI              - CICS BMS MAP SCREEN DESCRIPTION      *
+*         DFHMSD              - CICS BMS MAP DESCRIPTION             *
+*                                                                    *
+*   TABLES = NONE                                                    *
+*                                                                    *
+*   CHANGE-ACTIVITY =                                                *
+*      NONE                                                          *
+*                                                                    *
+*   PSEUDOCODE      =                                                *
+*                                                                    *
+*      THIS MODULE CONTAINS NO EXECUTABLE CODE.                      *
+*                                                                    *
+**********************************************************************
+         EJECT
+DSN8CPN DFHMSD TYPE=MAP,                                               X
+               MODE=INOUT,                                             X
+               LANG=PLI,                                               X
+               TERM=3270-2,                                            X
+               CTRL=(FREEKB,FRSET),                                    X
+               STORAGE=AUTO,                                           X
+               TIOAPFX=YES
+DSN8CN2 DFHMDI SIZE=(22,80),                                           X
+               LINE=1,                                                 X
+               COLUMN=1
+        DFHMDF POS=(2,1),                                              X
+               ATTRB=PROT,                                             X
+               INITIAL='---------------------------- TELEPHONE DIRECTORX
+               Y ----------------------------',                        X
+               LENGTH=79
+        DFHMDF POS=(9,27),                                             X
+               ATTRB=PROT,                                             X
+               INITIAL='LAST  NAME ==>',                               X
+               LENGTH=14
+LNAME   DFHMDF POS=(9,42),                                             X
+               ATTRB=(UNPROT,IC),                                      X
+               LENGTH=15
+        DFHMDF POS=(9,58),                                             X
+               ATTRB=ASKIP,                                            X
+               LENGTH=1
+        DFHMDF POS=(11,27),                                            X
+               ATTRB=PROT,,                                            X
+               INITIAL='FIRST NAME ==>',                               X
+               LENGTH=14
+FNAME   DFHMDF POS=(11,42),                                            X
+               ATTRB=UNPROT,                                           X
+               LENGTH=12
+        DFHMDF POS=(11,55),                                            X
+               ATTRB=(ASKIP),                                          X
+               LENGTH=1
+        DFHMDF POS=(18,1),                                             X
+               ATTRB=PROT,                                             X
+               INITIAL='LAST NAME           : ',                       X
+               LENGTH=22
+        DFHMDF POS=(18,24),                                            X
+               ATTRB=(PROT,BRT),                                       X
+               INITIAL='*',                                            X
+               LENGTH=1
+        DFHMDF POS=(18,27),                                            X
+               ATTRB=PROT,                                             X
+               INITIAL='FOR LIST OF ENTIRE DIRECTORY ',                X
+               LENGTH=29
+        DFHMDF POS=(19,24),                                            X
+               ATTRB=(PROT,BRT),                                       X
+               INITIAL='%',                                            X
+               LENGTH=1
+        DFHMDF POS=(19,27),                                            X
+               ATTRB=PROT,                                             X
+               INITIAL='FOR GENERIC LIST (EX. K% = ALL  K - NAMES)',   X
+               LENGTH=42
+        DFHMDF POS=(20,1),                                             X
+               ATTRB=PROT,                                             X
+               INITIAL='FIRST NAME(OPTIONAL):',                        X
+               LENGTH=42
+        DFHMDF POS=(21,24),                                            X
+               ATTRB=(PROT,BRT),                                       X
+               INITIAL='%',                                            X
+               LENGTH=1
+        DFHMDF POS=(21,27),                                            X
+               ATTRB=PROT,                                             X
+               INITIAL='FOR GENERIC LIST',                             X
+               LENGTH=16
+DSN8CN3 DFHMDI SIZE=(3,80),                                            X
+               TRAILER=YES,                                            X
+               LINE=22,                                                X
+               COLUMN=1
+EMSG    DFHMDF POS=(2,1),                                              X
+               ATTRB=(PROT,BRT),                                       X
+               LENGTH=79
+        DFHMSD TYPE=FINAL
+         END

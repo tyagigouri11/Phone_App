@@ -1,0 +1,184 @@
+**********************************************************************
+*                                                                    *
+*   MODULE NAME = DSN8CPU                                            *
+*                                                                    *
+*   DESCRIPTIVE NAME = CICS PL/I  BMS MAP FOR PHONE PROGRAM, MENU 3  *
+*                                                                    *
+*     COPYRIGHT = 5740-XYR (C) COPYRIGHT IBM CORP 1982, 1985         *
+*     REFER TO COPYRIGHT INSTRUCTIONS FORM NUMBER G120-2083          *
+*                                                                    *
+*     STATUS = RELEASE 2, LEVEL 0                                    *
+*                                                                    *
+*   FUNCTION =                                                       *
+*      PROVIDES THE CICS PL/I  BMS MAP FOR THE THIRD  SCREEN  OF     *
+*      THE SAMPLE PHONE APPLICATION.                                 *
+*                                                                    *
+*   NOTES =                                                          *
+*      DEPENDENCIES = NONE                                           *
+*                                                                    *
+*      RESTRICTIONS = NONE                                           *
+*                                                                    *
+*      REGISTER CONVENTIONS = NONE, NO EXECUTABLE CODE               *
+*                                                                    *
+*   MODULE TYPE = PROCEDURE                                          *
+*                                                                    *
+*      PROCESSOR =  ASSEMBLER XF OR H                                *
+*                                                                    *
+*      MODULE SIZE = SEE ASSEMBLER LISTING                           *
+*                                                                    *
+*      ATTRIBUTES = REUSABLE                                         *
+*                                                                    *
+*   ENTRY POINT = DSN8CPU                                            *
+*                                                                    *
+*      PURPOSE = SEE FUNCTION                                        *
+*                                                                    *
+*      LINKAGE = NONE                                                *
+*                                                                    *
+*      INPUT = NONE                                                  *
+*                                                                    *
+*      OUTPUT = NONE                                                 *
+*                                                                    *
+*                                                                    *
+*   EXIT-NORMAL = NONE                                               *
+*                                                                    *
+*   EXIT-ERROR = NONE                                                *
+*                                                                    *
+*      RETURN CODE = NONE                                            *
+*         REASON CODE = NONE                                         *
+*                                                                    *
+*      ABEND CODES = NONE                                            *
+*                                                                    *
+*      ERROR-MESSAGES = NONE                                         *
+*                                                                    *
+*   EXTERNAL REFERENCES =                                            *
+*      ROUTINES/SERVICES = NONE                                      *
+*                                                                    *
+*      DATA-AREAS = NONE                                             *
+*                                                                    *
+*      CONTROL-BLOCKS = NONE                                         *
+*                                                                    *
+*      MACROS         =                                              *
+*         DFHMDF              - CICS BMS MAP FIELD DESCRIPTION       *
+*         DFHMDI              - CICS BMS MAP SCREEN DESCRIPTION      *
+*         DFHMSD              - CICS BMS MAP DESCRIPTION             *
+*                                                                    *
+*   TABLES = NONE                                                    *
+*                                                                    *
+*   CHANGE-ACTIVITY =                                                *
+*      NONE                                                          *
+*                                                                    *
+*   PSEUDOCODE      =                                                *
+*                                                                    *
+*      THIS MODULE CONTAINS NO EXECUTABLE CODE.                      *
+*                                                                    *
+**********************************************************************
+         EJECT
+DSN8CPU DFHMSD TYPE=MAP,                                               X
+               MODE=INOUT,                                             X
+               LANG=PLI,                                               X
+               TERM=3270-2,                                            X
+               CTRL=(FREEKB,FRSET),                                    X
+               STORAGE=AUTO,                                           X
+               TIOAPFX=YES
+DSN8CU2 DFHMDI SIZE=(15,80),                                           X
+               LINE=7,                                                 X
+               COLUMN=1
+NEWNO1  DFHMDF POS=(1,32),                                             X
+               ATTRB=(PROT,BRT),                                       X
+               LENGTH=4
+ENO1    DFHMDF POS=(1,37),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=6
+NEWNO2  DFHMDF POS=(2,32),                                             X
+               ATTRB=(PROT,BRT),                                       X
+               LENGTH=4
+ENO2    DFHMDF POS=(2,37),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=6
+NEWNO3  DFHMDF POS=(3,32),                                             X
+               ATTRB=(PROT,BRT),                                       X
+               LENGTH=4
+ENO3    DFHMDF POS=(3,37),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=6
+NEWNO4  DFHMDF POS=(4,32),                                             X
+               ATTRB=(PROT,BRT),                                       X
+               LENGTH=4
+ENO4    DFHMDF POS=(4,37),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=6
+NEWNO5  DFHMDF POS=(5,32),                                             X
+               ATTRB=(PROT,BRT),                                       X
+               LENGTH=4
+ENO5    DFHMDF POS=(5,37),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=6
+NEWNO6  DFHMDF POS=(6,32),                                             X
+               ATTRB=(PROT,BRT),                                       X
+               LENGTH=4
+ENO6    DFHMDF POS=(6,37),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=6
+NEWNO7  DFHMDF POS=(7,32),                                             X
+               ATTRB=(PROT,BRT),                                       X
+               LENGTH=4
+ENO7    DFHMDF POS=(7,37),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=6
+NEWNO8  DFHMDF POS=(8,32),                                             X
+               ATTRB=(PROT,BRT),                                       X
+               LENGTH=4
+ENO8    DFHMDF POS=(8,37),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=6
+NEWNO9  DFHMDF POS=(9,32),                                             X
+               ATTRB=(PROT,BRT),                                       X
+               LENGTH=4
+ENO9    DFHMDF POS=(9,37),                                             X
+               ATTRB=PROT,                                             X
+               LENGTH=6
+NEWNO10 DFHMDF POS=(10,32),                                            X
+               ATTRB=(PROT,BRT),                                       X
+               LENGTH=4
+ENO10   DFHMDF POS=(10,37),                                            X
+               ATTRB=PROT,                                             X
+               LENGTH=6
+NEWNO11 DFHMDF POS=(11,32),                                            X
+               ATTRB=(PROT,BRT),                                       X
+               LENGTH=4
+ENO11   DFHMDF POS=(11,37),                                            X
+               ATTRB=PROT,                                             X
+               LENGTH=6
+NEWNO12 DFHMDF POS=(12,32),                                            X
+               ATTRB=(PROT,BRT),                                       X
+               LENGTH=4
+ENO12   DFHMDF POS=(12,37),                                            X
+               ATTRB=PROT,                                             X
+               LENGTH=6
+NEWNO13 DFHMDF POS=(13,32),                                            X
+               ATTRB=(PROT,BRT),                                       X
+               LENGTH=4
+ENO13   DFHMDF POS=(13,37),                                            X
+               ATTRB=PROT,                                             X
+               LENGTH=6
+NEWNO14 DFHMDF POS=(14,32),                                            X
+               ATTRB=(PROT,BRT),                                       X
+               LENGTH=4
+ENO14   DFHMDF POS=(14,37),                                            X
+               ATTRB=PROT,                                             X
+               LENGTH=6
+NEWNO15 DFHMDF POS=(15,32),                                            X
+               ATTRB=(PROT,BRT),                                       X
+               LENGTH=4
+ENO15   DFHMDF POS=(15,37),                                            X
+               ATTRB=PROT,                                             X
+               LENGTH=6
+DSN8CU3 DFHMDI SIZE=(3,80),                                            X
+               TRAILER=YES,                                            X
+               LINE=22,                                                X
+               COLUMN=1
+EMSG    DFHMDF POS=(2,1),                                              X
+               ATTRB=(PROT,BRT),                                       X
+               LENGTH=79
+        DFHMSD TYPE=FINAL
+         END

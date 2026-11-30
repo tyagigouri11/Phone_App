@@ -1,0 +1,121 @@
+{
+  "verdict": "CHANGES_REQUESTED",
+  "reviewDate": "2026-10-05",
+  "designDocument": "phone_directory_design.md",
+  "requirementsDocument": "requirements.md (93 captured requirements)",
+  "traceabilityMatrix": "traceability.yaml",
+  "summary": "Architecturally sound design with comprehensive technical specification. Three HIGH-severity findings block implementation: message catalog discrepancy (83 vs. 44 codes), ambiguous search mode selection timing, and undefined phone update transaction semantics. Seven MEDIUM-severity findings require clarification to avoid implementation ambiguity.",
+  "findings": [
+    {
+      "id": 1,
+      "severity": "HIGH",
+      "category": "Incompleteness",
+      "title": "Message Catalog Incomplete — Design Claims 83 Messages, Provides Only 44",
+      "location": "Section 6 (Message Catalog), INSERT statement",
+      "description": "Design states 83 message codes but provides only 44 explicit INSERT statements. Requirements REQ-F-039 through REQ-F-081 (43 requirements) specify message codes, but design INSERT stops at 217E with unexplained gap to placeholder 243E.",
+      "requirements": ["REQ-F-038", "REQ-F-039", "REQ-F-040", "REQ-F-041", "REQ-F-042", "REQ-F-043", "REQ-F-044", "REQ-F-045"],
+      "fix": "Provide complete, verified message table mapping all 43 message requirements to codes/text. Document codes 006E and 016E (erase operations) as included or explicitly excluded. Fill gap between 217E and 243E with explicit codes or document why gap exists. Add verification query: SELECT COUNT(*) FROM MESSAGE_CATALOG; -- Should return 83"
+    },
+    {
+      "id": 2,
+      "severity": "HIGH",
+      "category": "Ambiguity",
+      "title": "Ambiguous Search Mode Selection Logic — Blank Substitution Timing Unclear",
+      "location": "Section 2.1 (GET /api/v1/employees/search), Search Mode Selection Logic and REQ-F-003, REQ-F-004, REQ-F-005, REQ-F-006",
+      "description": "Design states blank input is substituted with '%' before mode selection, but actual mode selection depends on whether '%' is present after substitution. This creates logical contradiction: blank input becomes '%', so blank always triggers pattern-match mode, never exact-match. Requires clarification of execution order: (a) check for '*' first, (b) substitute blanks, (c) check for '%'? Or different sequence?",
+      "requirements": ["REQ-F-002", "REQ-F-003", "REQ-F-004", "REQ-F-005", "REQ-F-006"],
+      "fix": "Provide pseudocode algorithm specifying exact execution sequence: (1) Check for literal '*' (case-sensitive) → ALL_EMPLOYEES mode; (2) If input is empty string, substitute with blank pattern; (3) Check for '%' character → PATTERN_SEARCH vs EXACT_LAST_NAME_SEARCH. Document whether literal '%' input is replaced with blanks per REQ-F-005."
+    },
+    {
+      "id": 3,
+      "severity": "HIGH",
+      "category": "Missing Details",
+      "title": "Phone Update Transaction Semantics Undefined — Success Criteria Ambiguous",
+      "location": "Section 2.2 (POST /api/v1/employees/phone-update), Validation Rules and Implementation Details",
+      "description": "Design contradicts itself: 'batch succeeds or fails atomically (rollback on error)' vs 'skipped rows do not halt processing'. Atomic and skipped-rows semantics are mutually exclusive. Additionally unspecified: (1) Transaction boundary (batch-level or row-level?), (2) HTTP status code for partial success (all rows succeed → 200; some skip/fail → 200/400/409?), (3) Skipped rows count toward 15-row limit?",
+      "requirements": ["REQ-F-012", "REQ-F-013", "REQ-F-015"],
+      "fix": "Choose explicit transaction model: (Option A) Row-level: each row independent; skip does not error or persist, fail halts batch; (Option B) Atomic: entire batch one transaction; fail rolls back all. For Option A, specify: HTTP 200 if success/skip-only, HTTP 200 with error detail if any fail. Skipped rows DO NOT count toward 15-row limit. For Option B, specify: HTTP 409 Conflict if any row fails, HTTP 200 if all succeed. Recommend Option A for user experience."
+    },
+    {
+      "id": 4,
+      "severity": "MEDIUM",
+      "category": "Ambiguity",
+      "title": "Pagination Semantics Unclear — Limit Exceeding 15 Not Addressed",
+      "location": "Section 2.1 (GET /api/v1/employees/search), Parameters section",
+      "description": "Design specifies limit capped at 15 but does not define error response if client submits limit > 15. DTO shows @Max(15) annotation but no error message or HTTP status code specified.",
+      "requirements": ["REQ-F-008"],
+      "fix": "Document validation error response: HTTP 400 Bad Request with error details if limit > 15. Example: { 'status': 'error', 'code': 'VALIDATION_ERROR', 'message': 'limit must not exceed 15', 'detail': { 'field': 'limit', 'value': 100, 'constraint': 'max(15)' } }"
+    },
+    {
+      "id": 5,
+      "severity": "MEDIUM",
+      "category": "HTTP Semantics Violation",
+      "title": "Message Retrieval Fallback Behavior Incorrect for HTTP Status",
+      "location": "Section 2.3 (GET /api/v1/messages/{code}), Not Found Response",
+      "description": "Design returns HTTP 200 OK with 'MESSAGE TEXT NOT FOUND' for unknown message codes. This violates HTTP semantics: HTTP 200 should indicate successful resource retrieval, not missing resource. HTTP 404 is appropriate for resource not found.",
+      "requirements": ["REQ-F-038"],
+      "fix": "Choose semantic: (Option A) Always HTTP 200, even if message not found (legacy behavior). (Option B) HTTP 200 if found, HTTP 404 if not found (REST semantics). Recommend Option B unless legacy clients require HTTP 200 for all cases. If Option B, 404 response: { 'status': 'error', 'code': 'MESSAGE_NOT_FOUND', 'text': 'No message catalog entry for code: 999Z' }"
+    },
+    {
+      "id": 6,
+      "severity": "MEDIUM",
+      "category": "Referential Integrity Risk",
+      "title": "Referential Integrity Conflict — Department Manager Self-Reference Risk",
+      "location": "Section 1 (Database Schema), DEPARTMENT table FK constraints",
+      "description": "Circular dependency: DEPARTMENT.manager_number FK → EMPLOYEE, EMPLOYEE.department_number FK → DEPARTMENT. No business rule prevents employee from managing own department or orphaning records during deletion. Example: delete employee → manager_number SET NULL → orphaned department.",
+      "requirements": ["REQ-F-029", "REQ-F-073"],
+      "fix": "Add explicit business rules: (1) Is manager required for all departments? If yes, manager_number NOT NULL. (2) Can employee be self-manager? If not, add CHECK constraint preventing self-reference. (3) Document deletion semantics: if employee manages department, what happens? (Block delete per REQ-F-073, or cascade SET NULL?). Example: ALTER TABLE DEPARTMENT ADD CONSTRAINT check_manager_not_null CHECK (manager_number IS NOT NULL);"
+    },
+    {
+      "id": 7,
+      "severity": "MEDIUM",
+      "category": "Missing Details",
+      "title": "DTOs Missing Mapping Strategy — Implementation Ambiguity",
+      "location": "Section 3 (Entity Models and DTOs), EmployeeDTO and other DTOs",
+      "description": "DTOs defined with Lombok annotations but mapping strategy unspecified: Who calls builders? Service or controller? Should MapStruct be used for scalability? Should DTOs validate their own state? Jackson configuration not specified (camelCase/snake_case mapping).",
+      "requirements": ["REQ-F-010", "REQ-F-016"],
+      "fix": "Specify mapping pattern: Recommend static factory method (EmployeeDTO.fromEntity(employee)) as primary pattern. For large projects, consider MapStruct. Add note: 'All entity-to-DTO mappings use static factory methods. Jackson configured for camelCase properties; SQL columns use snake_case. DTOs are immutable; validation occurs at controller layer (javax.validation annotations).' Example: public static EmployeeDTO fromEntity(Employee employee) { return EmployeeDTO.builder().employeeNumber(...).build(); }"
+    },
+    {
+      "id": 8,
+      "severity": "MEDIUM",
+      "category": "Missing Details",
+      "title": "Error Handling in React Components — Unspecified Logging",
+      "location": "Section 4 (Frontend), SearchForm Component",
+      "description": "Components shown without error handling: onSearch(criteria) has no try/catch block. No specification for logging errors to console, backend service, or displaying to user via MessageDisplay.",
+      "requirements": ["REQ-F-034", "REQ-F-035"],
+      "fix": "Add error handling to all component examples. Example: const handleSearch = async () => { try { await onSearch(criteria); } catch (error) { logger.logError('SearchForm.handleSearch failed', error, { criteria }); onError?.(error); } }. Add section: 'Error Handling Strategy: All API calls MUST have try/catch blocks. Errors logged to console (dev) and backend logging service (prod). Error messages displayed via MessageDisplay component with message code from REQ-F-038.'"
+    },
+    {
+      "id": 9,
+      "severity": "MEDIUM",
+      "category": "Missing Details",
+      "title": "OpenAPI/Swagger Specification Missing — API Discoverability",
+      "location": "Section 2 (REST API Endpoints)",
+      "description": "No OpenAPI/Swagger specification provided. Frontend developers cannot generate type-safe clients; QA cannot easily test; external integrators have no machine-readable API contract; breaking changes undetected.",
+      "requirements": ["REQ-F-003", "REQ-F-010", "REQ-F-016"],
+      "fix": "Add directive: Use springdoc-openapi-ui dependency and annotate all endpoints with @Operation, @ApiResponse. Example: @GetMapping('/search') @Operation(summary='Search employees by name', tags={'Employee'}) @ApiResponse(responseCode='200', description='Search results', content=@Content(...)) public ResponseEntity<EmployeeSearchResponseDTO> search(...) { ... } Expose specification at /api/v1/swagger-ui.html"
+    },
+    {
+      "id": 10,
+      "severity": "MEDIUM",
+      "category": "Missing Details",
+      "title": "Database Connection Pooling Configuration Missing",
+      "location": "Section 7 (Architecture), Backend configuration",
+      "description": "Design specifies Spring Boot and MySQL but no HikariCP pool configuration provided. Connection pool size (default 10) insufficient for concurrent batch updates. No timeout thresholds defined for triggering REQ-F-071 error (no DB connection).",
+      "requirements": ["REQ-F-071", "REQ-F-034", "REQ-F-035"],
+      "fix": "Add to Section 7: 'Database Connection Configuration (application.yml): spring.datasource.hikari.maximum-pool-size=20 (for concurrent batch updates), spring.datasource.hikari.connection-timeout=10000 (10 seconds), spring.datasource.hikari.idle-timeout=600000 (10 minutes), spring.datasource.hikari.max-lifetime=1800000 (30 minutes). When pool exhausted: retry with exponential backoff (up to 3 attempts); if all fail, return HTTP 503 Service Unavailable with message code 079E.'"
+    }
+  ],
+  "highCount": 3,
+  "mediumCount": 7,
+  "nitCount": 0,
+  "recommendedAction": "CHANGES_REQUESTED",
+  "nextSteps": [
+    "Address all HIGH findings before code review",
+    "Address all MEDIUM findings before final QA sign-off",
+    "Create Clarifications document answering each finding with chosen option",
+    "Update design document with resolved findings and re-submit for approval"
+  ],
+  "reviewDoc": "c:\\Gouri\\PhoneAppNeptune\\phone_directory_design_review.md"
+}
